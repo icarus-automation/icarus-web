@@ -1,11 +1,28 @@
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
-import { keepinv } from "@/content/keepinv";
+import { ArrowRight, Check } from "lucide-react";
 import { site } from "@/content/site";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/motion/reveal";
+
+/**
+ * Keep Inv is the one page on this site that takes cold traffic: it is the
+ * landing target for Facebook ads, so the reader arrives knowing nothing and
+ * leaves in about four seconds unless the offer is legible immediately. That is
+ * why the price is in the hero rather than saved for the pricing band, and why
+ * the three assurances sit under the buttons instead of being discovered later.
+ *
+ * All Keep Inv copy is written inline, on purpose. There is no `content/keepinv.ts`
+ * any more: the page is read and edited as a page, not assembled from a data file
+ * three directories away. The one exception is the price, which is also published
+ * as an Offer in `lib/schema.ts` and has to be changed in both.
+ */
+const assurances = [
+  "₱1,499 one-time, lifetime access",
+  "No monthly fee, ever",
+  "Runs on hardware you already own",
+];
 
 export function KeepInvHero() {
   return (
@@ -16,13 +33,15 @@ export function KeepInvHero() {
             <Reveal>
               <Badge>Live product</Badge>
               <h1 className="mt-4 font-display text-4xl leading-[1.1] text-balance text-ink sm:text-5xl">
-                {keepinv.name}
+                Keep Inv
                 <span className="block text-blueprint-deep">
-                  Inventory &amp; POS, without the price tag
+                  Inventory and POS you pay for once
                 </span>
               </h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-mid">
-                {keepinv.description}
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-ink-mid">
+                A modern inventory system with a POS built in. Ring up sales,
+                track every item, and sweep a whole stockroom with an RFID reader
+                in seconds, so nothing walks out unaccounted for.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Button href={site.cta.href} size="lg">
@@ -33,17 +52,35 @@ export function KeepInvHero() {
                   See pricing
                 </Button>
               </div>
+              {/* The three objections a shop owner raises before they read
+                  anything else. Inter, not display: the peso glyph is missing
+                  from Marcellus. */}
+              <ul className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-6">
+                {assurances.map((line) => (
+                  <li
+                    key={line}
+                    className="flex items-center gap-2 text-sm text-ink-mid"
+                  >
+                    <Check className="size-4 shrink-0 text-blueprint-deep" />
+                    {line}
+                  </li>
+                ))}
+              </ul>
             </Reveal>
           </div>
 
           <Reveal delay={0.15}>
-            <div className="relative aspect-4/3 overflow-hidden rounded-sm border border-ruling">
+            {/* Square, because the mark is square. This used to be a 4:3 box
+                with `object-cover`, which quietly sliced the top and bottom off
+                the brand art. Matching the box to the file is what shows it
+                whole; do not reintroduce a ratio the source does not have. */}
+            <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-sm border border-ruling">
               <Image
-                src="/assets/keep-inv-logo.png"
-                alt="Keep Inv logo"
+                src="/assets/products/keep-inv-mark.png"
+                alt="The Keep Inv inventory and POS system logo"
                 fill
                 priority
-                sizes="(min-width: 1024px) 50vw, 90vw"
+                sizes="(min-width: 1024px) 448px, 90vw"
                 className="object-cover"
               />
             </div>

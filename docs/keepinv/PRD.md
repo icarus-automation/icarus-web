@@ -8,6 +8,15 @@ Keep Inventory — A Generic Inventory Management System w/ POS. can be support 
 
 ## Pricing offer
 
+> **Superseded 2026-08-12.** The site no longer sells BASIC and PRO. There is one
+> software price, ₱1,499, with every feature included, plus three hardware bundles that
+> include that license: Counter Bundle ₱3,499 (receipt printer + starter thermal rolls),
+> Counter & Stockroom ₱6,999 (receipt printer + label printer + rolls for both), and
+> RFID Sweep ₱29,999 (handheld RFID reader + 1,000 RFID tags + receipt printer, no label
+> printer since the tags replace shelf labels). The first two are barcode setups and say
+> so on the card. What ships is in `components/keepinv/pricing.tsx` and `lib/schema.ts`.
+> The tiers below are kept as the record of what was offered before.
+
 1. Software only - BASIC
 - Inventory Only: Those who didn't need a POS since they just wanna track Assets 
 - ₱1,299 lifetime access 

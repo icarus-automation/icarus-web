@@ -54,10 +54,10 @@ export function Footer() {
               ))}
               <li>
                 <Link
-                  href="/solutions/lease-linq"
+                  href="/solutions/leaseting"
                   className="text-sm text-white/70 transition-colors hover:text-white"
                 >
-                  Lease Linq
+                  Leaseting
                 </Link>
               </li>
               <li>

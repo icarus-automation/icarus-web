@@ -29,15 +29,15 @@ export const ogCards = {
   solutions: {
     kicker: "Solutions",
     lines: ["Systems that run", { text: "real businesses.", accent: true }],
-    sub: "Keep Inv for inventory and POS, Lease Linq for property operations, custom builds for everything else.",
+    sub: "Keep Inv for inventory and POS, Leaseting for property operations, custom builds for everything else.",
     cta: "See our solutions",
   },
 
   // Problem-led, matching how the hub card frames it in content/solutions.ts.
-  // No price in the sub: Lease Linq is in development and deliberately has no
+  // No price in the sub: Leaseting is in development and deliberately has no
   // public pricing.
-  leaselinq: {
-    kicker: "Lease Linq · Real-Estate Operations",
+  leaseting: {
+    kicker: "Leaseting · Real-Estate Operations",
     lines: ["Property run on", { text: "spreadsheets?", accent: true }],
     sub: "Units, tenants, leases, parking and revenue in one system. In development, so book an early demo.",
   },
@@ -45,14 +45,26 @@ export const ogCards = {
   keepinv: {
     kicker: "Keep Inv · Inventory & POS",
     lines: ["Audit a warehouse", { text: "in seconds.", accent: true }],
-    sub: "RFID inventory and POS from ₱1,299 lifetime. One payment, no subscription, hardware included.",
+    sub: "RFID inventory and POS from ₱1,499, paid once. No subscription, hardware bundles available.",
     cta: "See Keep Inv",
   },
 
+  // The vertical card, not the product card: it has to land for a property
+  // manager who has never heard of Leaseting. The pain goes in the headline,
+  // the scope in the sub.
+  realEstate: {
+    kicker: "Real Estate · Philippines",
+    lines: ["A spreadsheet", { text: "per building?", accent: true }],
+    sub: "Units, tenants, leases, parking and collections in one system, built around your portfolio.",
+    cta: "See what we build",
+  },
+
+  // The enemy is pricing that scales with the business, not recurring billing —
+  // so the headline has to be about growing, not about paying.
   philosophy: {
-    kicker: "Licensed, not subscribed",
-    lines: ["Pay once.", { text: "It's yours to keep.", accent: true }],
-    sub: "Every subscription is a bill that never ends. We price software as a one-time licence instead.",
+    kicker: "Never priced by the head",
+    lines: ["Grow.", { text: "The bill stays put.", accent: true }],
+    sub: "Per seat, per unit, per property: you get charged for the growth you bought the software to get.",
     cta: "Read our philosophy",
   },
 

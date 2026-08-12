@@ -44,33 +44,38 @@ export function SolutionsIndex() {
           </p>
         </Reveal>
 
+        {/* Two per row, not three. The plates are a designed Canva layout with
+            a framed mark and its own margins, so they need width to read; at
+            three across the frame shrank to a thumbnail of a thumbnail. Two
+            entries fill one clean row today and four will fill two. */}
         <Stagger as="ul" className="mt-8 flex flex-wrap gap-6">
           {solutions.map((solution) => (
             <StaggerItem
               as="li"
               key={solution.name}
-              className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
+              className="w-full sm:w-[calc(50%-0.75rem)]"
             >
               <Link
                 href={solution.href}
                 className="group flex h-full flex-col overflow-hidden rounded-sm border border-ruling bg-folio-raised transition-colors duration-200 hover:border-ink/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blueprint-deep"
               >
-                {/* 4:3 and object-cover, matching how both detail heroes render
-                    the same marks. Each mark carries its own baked background:
-                    it fills the frame, it is never padded onto a ground. */}
-                <div
-                  className={cn(
-                    "relative aspect-4/3 overflow-hidden border-b border-ruling",
-                    solution.tile === "ink" ? "bg-ink" : "bg-folio-raised",
-                  )}
-                >
+                {/* The plate is shown whole, never cropped. The box carries the
+                    template's own 1619x971 ratio so today's plates fit exactly,
+                    and `object-contain` means a future export at a slightly
+                    different size letterboxes against the ink ground rather than
+                    losing its corner brackets.
+
+                    That is also why there is no hover zoom here: scaling a plate
+                    that exactly fills its box crops the very edges the plate is
+                    designed around. The border colour carries the hover instead. */}
+                <div className="relative aspect-[1619/971] overflow-hidden border-b border-ruling bg-ink">
                   <Image
-                    src={solution.logo}
+                    src={solution.thumbnail}
                     // Decorative: the product name is the next thing read.
                     alt=""
                     fill
-                    sizes="(min-width: 1024px) 350px, (min-width: 640px) 45vw, 92vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    sizes="(min-width: 1152px) 552px, (min-width: 640px) 46vw, 92vw"
+                    className="object-contain"
                   />
                 </div>
 

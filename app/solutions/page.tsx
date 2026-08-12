@@ -8,12 +8,12 @@ import { pageOpenGraph } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Solutions: Systems We’ve Built",
   description:
-    "Software running in Philippine businesses today. Keep Inv for inventory and POS, Lease Linq for property operations, and custom automation, systems and IoT for everything else.",
+    "Software running in Philippine businesses today. Keep Inv for inventory and POS, Leaseting for property operations, and custom automation, systems and IoT for everything else.",
   alternates: { canonical: "/solutions" },
   openGraph: pageOpenGraph({
     title: "Systems that run real businesses",
     description:
-      "Keep Inv for inventory and POS, Lease Linq for property operations, and custom builds for everything else.",
+      "Keep Inv for inventory and POS, Leaseting for property operations, and custom builds for everything else.",
     url: "/solutions",
   }),
 };

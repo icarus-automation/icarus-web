@@ -5,14 +5,14 @@ import { breadcrumbs } from "@/lib/schema";
 import { pageOpenGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Our Philosophy: Licensed, Not Subscribed",
+  title: "Our Philosophy: Never Priced By The Head",
   description:
-    "Businesses shouldn't have to subscribe forever to use great software. Why Icarus.Automation prices with a one-time license and no recurring subscription fees.",
+    "You shouldn't pay more for your software just because your business got bigger. Why Icarus.Automation never prices per seat, per unit, or per property.",
   alternates: { canonical: "/philosophy" },
   openGraph: pageOpenGraph({
-    title: "Pay once. It's yours to keep.",
+    title: "Grow. The bill stays put.",
     description:
-      "Every subscription is a bill that never ends. We price software as a one-time licence instead.",
+      "Per seat, per unit, per property. You get charged for exactly the growth you bought the software to get. We don't price that way.",
     url: "/philosophy",
   }),
 };

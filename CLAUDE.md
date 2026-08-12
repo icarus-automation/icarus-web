@@ -35,6 +35,19 @@ If a logo comes out wrong, add an override to its `logos.json` entry:
 `opticalH` (make it smaller/larger in the row), `mode` (`"flood"` | `"gradient"` |
 `"none"`), `bg` + `tol` (flood seed colour), `ink` (re-ink colour).
 
+## Keep Inv copy is inline, and its prices are stated twice
+
+`/solutions/keepinv` is the one page whose copy is **not** in `content/`. There is no
+`content/keepinv.ts`; every headline, feature and price is written in
+`components/keepinv/*`, so the page is edited as a page. Do not reintroduce a content
+module for it.
+
+The one thing that exists in two places is the price list. `components/keepinv/pricing.tsx`
+renders it and `lib/schema.ts` publishes it as schema.org `Offer`s. **Change one and
+change the other** — Google prints what it finds in structured data, so the two
+disagreeing is worse than either number alone. Never publish a package whose price is
+still a placeholder: leave it out of the `Offer` list entirely.
+
 ## SEO and social cards
 
 `content/site.ts` holds the canonical origin (`site.url`). `metadataBase`, every
@@ -52,7 +65,7 @@ Social cards are generated, not designed by hand:
 - **Cards are set in Marcellus**, matching what the site renders, so a click from
   Facebook lands on the same display face it promised.
 - The display face has no `₱`. Prices go in `sub`, which is Inter.
-- The logo is `public/assets/brand-logo-white.png` — a finished lockup, wordmark and
+- The logo is `app/_assets/brand-lockup-white.png` — a finished lockup, wordmark and
   mark together, so nothing is set in type beside it. It is white on transparent and
   needs no keying. If it's ever replaced, take the new aspect ratio from the
   `npm run og` output and update `LOGO_RATIO` in `lib/og.tsx`, or it will render
@@ -66,15 +79,43 @@ Structured data lives in `lib/schema.ts` and renders through `components/seo/jso
 Anything asserted there must also be visible on the page — that is why the phone number
 appears in the footer and on `/contact`.
 
+## Where assets live
+
+`public/assets/` holds only what a browser actually requests, and every file there is
+named for what it is:
+
+| Folder | Holds |
+|---|---|
+| `brand/` | the lockup |
+| `illustrations/` | hero, the four `process-*` steps, the three `services-plate-*` slices, the classical busts used as review avatars |
+| `products/` | product marks, plus `leaseting/` for its app screenshots and Kit art |
+| `thumbnails/` | the solution plates on `/solutions`, 1619×971 Canva exports shown whole — see the README in that folder before replacing one |
+| `og/`, `trusted-by/` | **generated** — never hand-edit, see `npm run og` / `npm run logos` |
+
+`app/_assets/` is the other half and is **not served**: build-only masters, plus
+`reference/` for source art and superseded files. The leading underscore is Next's
+private-folder convention, which opts the directory out of the App Router entirely —
+without it, a folder under `app/` is a route segment.
+
+The split is only for files a build step consumes and a browser never requests, like
+the OG canvas and the favicon source. A multi-megabyte master under `public/` is deploy
+weight nobody downloads, which is the whole reason it exists.
+
+**A file belongs in exactly one of the two.** If a page renders it, it lives in
+`public/assets/` and nowhere else — do not keep a master alongside it "just in case",
+because the copy under `public/` is the one that ships and the other is the one that
+silently goes stale. Screenshots and illustrations are rendered directly, so they are
+`public/` files, not `_assets/` files.
+
 ### Regenerating brand assets
 
 `npm run og` derives, from sources already in the repo:
 
-- `public/assets/og.png` (4800×2700) → `public/assets/og/canvas.jpg`, the 1200×630 plate
-  the cards are composed on.
-- `public/assets/brand-logo-white.png` → `public/assets/og/logo.png`, the lockup on the
+- `app/_assets/og-canvas-4800.png` (4800×2700) → `public/assets/og/canvas.jpg`, the
+  1200×630 plate the cards are composed on.
+- `app/_assets/brand-lockup-white.png` → `public/assets/og/logo.png`, the lockup on the
   cards. Trim and resize only; it is already white on transparent.
-- `public/assets/icarus-socials-pfp.png` → `app/icon.png`, `app/apple-icon.png`,
+- `app/_assets/brand-avatar-square-2048.png` → `app/icon.png`, `app/apple-icon.png`,
   `app/favicon.ico`. The portrait mark, not the wide lockup — a wordmark does not
   survive a 16px square.
 - Inter and Marcellus TrueType into `app/fonts/` (Satori cannot read woff2, and

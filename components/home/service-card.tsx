@@ -1,12 +1,12 @@
 import Image from "next/image";
 
 /**
- * One quadrant of the winged-Icarus engraving sits directly on the folio page —
- * no blue field, no card fill. The four quadrants (`icarus-divide-1…4`) are
- * anchored toward the grid centre so the pale blueprint figure reassembles
- * unbroken across the seams and reads as one continuous plate. The plate holds a
- * flat 40% opacity so the pale engraving recedes evenly behind the ink copy
- * while staying airy — no base scrim.
+ * One vertical third of the winged-Icarus engraving sits directly on the folio
+ * page — no blue field, no card fill. The three slices (`services-plate-1…3`)
+ * are pre-cut in order, so at three equal columns each simply centres its own
+ * and the pale blueprint figure reassembles unbroken across the seams. That is
+ * why there is no object-position prop: the cut already did the anchoring the
+ * old 2×2 quadrants needed in code.
  *
  * Hover lights the frame rather than zooming: the four sides and the blueprint
  * corner marks flare to cerulean — a light-emitting motif, not a depth
@@ -16,24 +16,21 @@ import Image from "next/image";
 export function ServiceCardArt({
   image,
   alt,
-  position,
   children,
 }: {
   image: string;
   alt: string;
-  /** object-position classes anchoring the quadrant toward the grid centre. */
-  position: string;
   children: React.ReactNode;
 }) {
   return (
     <div className="group relative flex flex-1 flex-col">
-      {/* this card's quadrant of the engraving (transparent plate on folio) */}
+      {/* this card's slice of the engraving (transparent plate on folio) */}
       <Image
         src={image}
         alt={alt}
         fill
-        sizes="(min-width: 1152px) 560px, (min-width: 640px) 46vw, 92vw"
-        className={`object-cover opacity-15 ${position}`}
+        sizes="(min-width: 1024px) 380px, 92vw"
+        className="object-cover object-center opacity-15"
       />
 
       {/* hover: the four sides light up */}
@@ -44,7 +41,7 @@ export function ServiceCardArt({
       {/* hover: the corner marks flare (blueprint registration marks) */}
       <CornerMarks />
 
-      <div className="relative flex flex-1 flex-col p-7 sm:p-8">{children}</div>
+      <div className="relative flex flex-1 flex-col p-6 sm:p-7">{children}</div>
     </div>
   );
 }

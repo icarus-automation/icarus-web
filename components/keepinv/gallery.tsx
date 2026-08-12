@@ -3,20 +3,35 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 
+/**
+ * PARKED, not deleted. `app/solutions/keepinv/page.tsx` no longer renders this
+ * band and will not until the photographs exist.
+ *
+ * The section's whole claim is "Not mockups. Real businesses running their
+ * counters and stockrooms on Keep Inv." Filling it with three copies of the logo
+ * made that line false in the one place on the page a reader is being asked to
+ * believe something. On a page taking paid traffic that is worse than a missing
+ * section.
+ *
+ * To bring it back: drop real deployment shots in `public/assets/products/`,
+ * point `photos` at them, and re-add `<KeepInvGallery />` to the page between
+ * the FAQ and the CTA band.
+ */
+
 // TODO: replace placeholder photos with real client deployment shots
 const photos = [
   {
-    src: "/assets/keep-inv-logo.png",
+    src: "/assets/products/keep-inv-mark.png",
     alt: "Keep Inv logo",
     caption: "The POS in daily use at a client's counter",
   },
   {
-    src: "/assets/keep-inv-logo.png",
+    src: "/assets/products/keep-inv-mark.png",
     alt: "Keep Inv logo",
     caption: "An RFID audit sweep in the stockroom",
   },
   {
-    src: "/assets/keep-inv-logo.png",
+    src: "/assets/products/keep-inv-mark.png",
     alt: "Keep Inv logo",
     caption: "Printers and scanners set up on site",
   },

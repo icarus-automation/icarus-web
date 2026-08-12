@@ -14,9 +14,9 @@ const highlights = [
   },
   {
     icon: Wallet,
-    title: "₱1,299 lifetime access",
+    title: "₱1,499 lifetime access",
     description:
-      "One payment, no subscription. Devices available for every budget.",
+      "One payment, no subscription. Hardware bundles from ₱3,499.",
   },
   {
     icon: ShieldCheck,
@@ -34,7 +34,7 @@ export function KeepInvTeaser() {
           <Reveal className="relative order-2 lg:order-1">
             <div className="relative aspect-square overflow-hidden rounded-sm border border-ruling bg-folio-raised">
               <Image
-                src="/assets/keep-inv-logo.png"
+                src="/assets/products/keep-inv-mark.png"
                 alt="Keep Inv logo"
                 fill
                 sizes="(min-width: 1024px) 50vw, 90vw"

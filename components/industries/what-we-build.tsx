@@ -1,0 +1,105 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Blocks } from "lucide-react";
+import { site } from "@/content/site";
+import { industrySolution, type LiveIndustry } from "@/content/industries";
+import { Container } from "@/components/ui/container";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { Stagger, StaggerItem } from "@/components/motion/reveal";
+
+const card =
+  "group flex h-full flex-col rounded-sm border border-ruling bg-folio-raised p-7 transition-colors duration-200 hover:border-ink/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blueprint-deep";
+
+/**
+ * The answer to the band above it: the product, and the work that is not a
+ * product. Two cards of equal weight — the custom half is most of what we
+ * actually do, so it does not get demoted to a footnote under the product.
+ *
+ * Neither card carries a hero raster. A 16:9 mark on the product card and
+ * nothing on the custom card would leave one column half empty, and the grid
+ * rule forbids fixing that with a column span. Both lead with a 56px mark
+ * instead, so the row reads as two peers.
+ *
+ * Modules are not listed here on purpose: that is the Leaseting page's job,
+ * and repeating its grid would make this page a reskin of it.
+ */
+export function IndustryWhatWeBuild({
+  build,
+}: {
+  build: LiveIndustry["page"]["build"];
+}) {
+  return (
+    <section className="py-20 sm:py-24">
+      <Container>
+        <SectionHeading
+          align="left"
+          title={
+            <>
+              {build.title}{" "}
+              <span className="text-blueprint-deep">{build.accent}</span>
+            </>
+          }
+          subtitle={build.subtitle}
+        />
+
+        <Stagger as="ul" delay={0.1} className="mt-12 grid gap-5 lg:grid-cols-2">
+          <StaggerItem as="li">
+            <Link href={industrySolution.href} className={card}>
+              {/* The mark has its own baked dark background: cover the tile
+                  with it rather than padding a transparent logo onto a ground. */}
+              <span className="relative size-14 shrink-0 overflow-hidden rounded-sm bg-ink">
+                <Image
+                  src={industrySolution.logo}
+                  alt=""
+                  fill
+                  sizes="56px"
+                  className="object-cover"
+                />
+              </span>
+              <h3 className="mt-5 font-display text-2xl text-ink">
+                {industrySolution.name}
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-pretty text-ink-mid">
+                {industrySolution.description}
+              </p>
+              <div className="mt-auto pt-6">
+                <span className="flex items-center gap-2 border-t border-ruling pt-4 text-sm font-medium text-ink">
+                  <span aria-hidden className="size-1.5 rounded-sm bg-ink-mid/40" />
+                  {industrySolution.status}
+                </span>
+                {/* blueprint-pressed, not deep: deep measures 4.42:1 on
+                    folio-raised and fails AA at this size. Do not "restore" it. */}
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blueprint-pressed">
+                  Explore {industrySolution.name}
+                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
+          </StaggerItem>
+
+          <StaggerItem as="li">
+            <Link href={site.cta.href} className={card}>
+              <span className="flex size-14 shrink-0 items-center justify-center rounded-sm bg-blueprint-tint text-blueprint-deep">
+                <Blocks className="size-6" strokeWidth={1.75} />
+              </span>
+              <h3 className="mt-5 font-display text-2xl text-ink">
+                {build.custom.title}
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-pretty text-ink-mid">
+                {build.custom.description}
+              </p>
+              <div className="mt-auto pt-6">
+                <div className="border-t border-ruling pt-4">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-blueprint-pressed">
+                    {build.custom.cta}
+                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </div>
+            </Link>
+          </StaggerItem>
+        </Stagger>
+      </Container>
+    </section>
+  );
+}

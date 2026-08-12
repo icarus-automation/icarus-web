@@ -1,4 +1,4 @@
-import { Workflow, Globe, Cpu, FileStack } from "lucide-react";
+import { Workflow, Globe, Cpu } from "lucide-react";
 import { services } from "@/content/site";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -9,55 +9,45 @@ const icons = {
   workflow: Workflow,
   globe: Globe,
   cpu: Cpu,
-  digitize: FileStack,
 } as const;
 
-const labels = ["N8N + AI", "WEB + SYSTEMS", "SENSORS + FIRMWARE", "DATA + PROCESS"];
-
 /**
- * The winged-Icarus engraving is cut into four quadrants (`icarus-divide-1…4`),
- * one per card. Each quadrant is anchored toward the grid centre — left column
- * to the right edge, right column to the left — so the figure meets at the
- * central cross and reads as one continuous plate over the folio page. On
- * mobile the cards stack, so each simply centres its own quadrant.
+ * Three columns at lg, stacked below it — no two-column step. The winged-Icarus
+ * engraving is cut into vertical thirds (`services-plate-1…3`), one per card, so
+ * the figure only reassembles when all three sit in a single row. A 2-column
+ * band would leave the third slice stranded beside an empty cell with the figure
+ * visibly broken across the wrap, which is worse than a taller stack.
  */
-const artPosition = (i: number) =>
-  i % 2 === 0 ? "object-center sm:object-right" : "object-center sm:object-left";
-
 export function Services() {
   return (
-    <section className="py-20 sm:py-28" id="services">
+    <section className="py-20 sm:py-24" id="services">
       <Container>
         <SectionHeading
           title={
             <>
-              Four ways we help you{" "}
+              Three ways we help you{" "}
               <span className="text-blueprint-deep">rise</span>
             </>
           }
-          subtitle="From daily marketing on autopilot to full POS and inventory systems. We build technology that pays for itself."
+          subtitle="The repetitive work off your team, your scattered tools into one system, and the machines on your floor reporting for themselves."
         />
-        <Stagger as="ul" className="mt-14 grid gap-2 sm:grid-cols-2">
-          {services.map((service, i) => {
+        <Stagger as="ul" className="mt-12 grid gap-2 lg:grid-cols-3">
+          {services.map((service) => {
             const Icon = icons[service.icon as keyof typeof icons];
             return (
               <StaggerItem
                 as="li"
                 key={service.title}
-                className="relative isolate flex min-h-[23rem] flex-col overflow-hidden sm:min-h-[27rem]"
+                className="relative isolate flex min-h-[20rem] flex-col overflow-hidden lg:min-h-[23rem]"
               >
-                <ServiceCardArt
-                  image={`/assets/icarus-card/icarus-divide-${i + 1}.png`}
-                  alt=""
-                  position={artPosition(i)}
-                >
+                <ServiceCardArt image={`/assets/illustrations/${service.plate}`} alt="">
                   <div className="flex items-center gap-2.5 text-ink-mid">
                     <Icon className="size-4" strokeWidth={1.75} />
                     <span className="text-xs font-semibold tracking-[0.25em] uppercase">
-                      {labels[i]}
+                      {service.kicker}
                     </span>
                   </div>
-                  <h3 className="mt-3.5 font-display text-2xl leading-[1.12] text-blueprint-deep sm:text-[1.75rem]">
+                  <h3 className="mt-3.5 font-display text-2xl leading-[1.12] text-blueprint-deep">
                     {service.title}
                   </h3>
                   <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-mid">

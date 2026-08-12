@@ -5,8 +5,8 @@
 // read as deliberate.
 //
 // Only things we have actually built belong on this list, and `status` is never
-// dressed up: Lease Linq says "In development" because that is where it is.
-// Lease Linq also carries no figure in `pricing` — every deployment is scoped
+// dressed up: Leaseting says "In development" because that is where it is.
+// Leaseting also carries no figure in `pricing` — every deployment is scoped
 // to the client, so the number comes out of the demo, never off this page.
 
 /**
@@ -34,37 +34,42 @@ export type Solution = {
   pricing: string;
   href: string;
   /**
-   * Both marks are full-bleed rasters with their own baked background, so the
-   * card covers the tile with them rather than padding a transparent logo. A
-   * future mark that IS transparent needs a different treatment, not a wider
-   * `tile` union.
+   * The square product mark, used at small sizes everywhere else on the site:
+   * the detail hero, the industry page cards, and `lib/schema.ts`. Both marks
+   * are rasters with their own baked background, so they get covered onto a
+   * tile, never padded onto a ground.
    */
   logo: string;
-  /** Shows only while the raster loads. Lease Linq's is dark, and PRODUCT.md
-   *  commits to that mark sitting on ink. */
-  tile: "ink" | "raised";
+  /**
+   * The 4:3 plate for this grid, and only this grid. Each is composited ahead of
+   * time onto the same ground, so a row of cards reads as one set instead of two
+   * unrelated product shots fighting each other. That is what retired the old
+   * per-solution `tile` colour: with a shared ground there is nothing left for
+   * the card to decide. See `public/assets/thumbnails/README.md`.
+   */
+  thumbnail: string;
 };
 
 export const solutions: Solution[] = [
   {
-    name: "Lease Linq",
+    name: "Leaseting",
     blurb:
-      "For property teams whose real system is still a spreadsheet. Units, tenants, leases, parking, and collections all in one place.",
+      "For property teams whose real system is still a spreadsheet. Units, tenants, leases, parking, and the month-end billing run, all in one place.",
     status: "In development",
     pricing: "Quoted after the demo",
-    href: "/solutions/lease-linq",
-    logo: "/assets/leaselinq/brand-logo.png",
-    tile: "ink",
+    href: "/solutions/leaseting",
+    logo: "/assets/products/leaseting-mark.png",
+    thumbnail: "/assets/thumbnails/leaseting.png",
   },
   {
     name: "Keep Inv",
     blurb:
       "For shops that never quite know what’s on the shelf. Inventory, a POS your staff can pick up in an afternoon, and RFID audits that count a room in seconds.",
     status: "Live",
-    pricing: "From ₱1,299, one payment",
+    pricing: "From ₱1,499, one payment",
     href: "/solutions/keepinv",
-    logo: "/assets/keep-inv-logo.png",
-    tile: "raised",
+    logo: "/assets/products/keep-inv-mark.png",
+    thumbnail: "/assets/thumbnails/keep-inv.png",
   },
 ];
 

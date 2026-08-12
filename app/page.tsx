@@ -4,6 +4,7 @@ import { TrustedBy } from "@/components/home/trusted-by";
 import { Services } from "@/components/home/services";
 import { Process } from "@/components/home/process";
 import { KeepInvTeaser } from "@/components/home/keepinv-teaser";
+import { Testimonials } from "@/components/home/testimonials";
 import { CtaBand } from "@/components/home/cta-band";
 import { pageOpenGraph } from "@/lib/seo";
 
@@ -31,6 +32,9 @@ export default function HomePage() {
       <Services />
       <Process />
       <KeepInvTeaser />
+      {/* Last band before the CTA: proof sits closest to the ask. Raised, so it
+          alternates against the folio teaser above and the ink band below. */}
+      <Testimonials />
       <CtaBand />
     </>
   );

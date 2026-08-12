@@ -41,9 +41,10 @@ the others.
 - **Schema must match visible content.** Google treats structured data describing things
   not on the page as spam. The phone number is in the footer and on `/contact` for
   exactly this reason.
-- **Never publish a placeholder price.** `keepinvPricing` tiers carry a `provisional`
-  flag; `lib/schema.ts` drops those from the `Offer` list. Google will print a price it
-  finds in structured data.
+- **Never publish a placeholder price.** Keep Inv's `Offer` list in `lib/schema.ts` used
+  to carry a `provisional` flag for exactly this; the flag is gone with the last
+  placeholder (2026-08-12), and the rule it enforced is not. Google will print a price it
+  finds in structured data, so a package without a settled number stays out of the list.
 
 ### Typography note
 
@@ -221,8 +222,9 @@ Philippines"*, *"POS for [industry] Manila"*.
 
 ## 3. The real YouTube ID
 
-`content/keepinv.ts` still carries `youtubeId: "dQw4w9WgXcQ"` — a Rickroll placeholder,
-currently embedded and live on `/solutions/keepinv`. Fix this first whatever else happens.
+**Done, 2026-08-12.** `components/keepinv/video.tsx` embeds `uLoLeYwUV-w`, the real
+upload. (`content/keepinv.ts` no longer exists; Keep Inv copy is inline in its
+components.)
 
 ### Then
 
@@ -274,9 +276,8 @@ Open items from Phase 1, none blocking:
   `scripts/` and repointing `prepare-og.mjs` would drop it.
 - **`gsap` is still in `package.json` dependencies** despite the ban in `CLAUDE.md`.
   Unused, uninstallable-by-policy, still installed.
-- **`₱4,999` is a placeholder** (`content/keepinv.ts`, `PRO + Devices`). It is flagged
-  `provisional: true` and therefore withheld from structured data. Once the real bundle
-  price is set, delete the flag and it publishes itself.
+- ~~**`₱4,999` is a placeholder**~~ **Resolved 2026-08-12.** The bundle prices are real
+  now (₱3,499 and ₱6,999) and publish as Offers.
 
 ---
 

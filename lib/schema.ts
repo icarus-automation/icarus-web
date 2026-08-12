@@ -1,5 +1,4 @@
 import { faqs, services, site } from "@/content/site";
-import { keepinv, keepinvPricing } from "@/content/keepinv";
 
 /**
  * schema.org graph for the site.
@@ -106,55 +105,97 @@ export function breadcrumbs(trail: readonly { name: string; path: string }[]) {
   };
 }
 
-export const faqPageSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": id("faq"),
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: { "@type": "Answer", text: faq.answer },
-  })),
-};
+/**
+ * A FAQPage node for any list of questions rendered on a page. `fragment` keeps
+ * the @id unique, since the site FAQ and the Keep Inv FAQ are different nodes on
+ * different URLs.
+ *
+ * Every question passed in must be visible on the page that emits it. Structured
+ * data is a claim about the page, not a second place to put content.
+ */
+export function faqPage(
+  items: readonly { question: string; answer: string }[],
+  fragment = "faq",
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": id(fragment),
+    mainEntity: items.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+}
+
+export const faqPageSchema = faqPage(faqs);
 
 /**
- * Keep Inv is a product with a real price, so it gets SoftwareApplication with
- * an Offer per tier. Prices are parsed off the display strings in
- * content/keepinv.ts so there is one source of truth.
+ * Keep Inv is a product with real prices, so it gets SoftwareApplication with an
+ * Offer per package.
  *
- * Two kinds of tier are dropped rather than published wrong: those with no
- * numeric price ("Let's talk"), and those flagged `provisional`, where the
- * figure on the page is a stated placeholder. Google will print a price it
- * finds here in a search result, so a guess is worse than saying nothing.
+ * **These figures are duplicated from `components/keepinv/pricing.tsx`** and
+ * that duplication is deliberate: Keep Inv's copy is written inline in its own
+ * components rather than in a shared content module, so this is the one place
+ * the prices are stated twice. Google prints what it finds here in a search
+ * result, so the two must never disagree.
+ *
+ * `provisional` is gone with the ₱4,999 placeholder it existed to suppress. If
+ * a package ever carries a stated placeholder again, leave it out of this list
+ * rather than publishing a guess.
  */
+const KEEPINV_DESCRIPTION =
+  "Keep Inv is a modern, user-friendly inventory management system with an integrated POS. RFID-powered auditing scans thousands of assets in seconds and instantly flags anything missing. Fast, efficient, and built to stop staff theft.";
+
+const keepinvOffers = [
+  {
+    name: "Software License",
+    description:
+      "The whole system, on the computer, tablet, or phone your shop already runs. Inventory and asset tracking, POS with receipt printing, barcode and label printing, and RFID support with the reader sold separately.",
+    price: "1499",
+  },
+  {
+    name: "Counter Bundle",
+    description:
+      "The Keep Inv software license, a thermal receipt printer, and starter rolls of thermal paper, installed and configured. A barcode setup; RFID is not included.",
+    price: "3499",
+  },
+  {
+    name: "Counter & Stockroom",
+    description:
+      "The Keep Inv software license, a thermal receipt printer, a label printer for stock and shelf labels, and rolls for both, installed and configured. A barcode setup; RFID is not included.",
+    price: "6999",
+  },
+  {
+    name: "RFID Sweep",
+    description:
+      "The Keep Inv software license, a handheld RFID reader, 1,000 RFID tags, and a thermal receipt printer, installed and configured. Audits a whole room in seconds. No label printer: the tags replace shelf labels.",
+    price: "29999",
+  },
+] as const;
+
 export const keepinvSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "@id": id("keepinv"),
-  name: keepinv.name,
-  description: keepinv.description,
+  name: "Keep Inv",
+  description: KEEPINV_DESCRIPTION,
   applicationCategory: "BusinessApplication",
   applicationSubCategory: "Inventory Management, Point of Sale",
   operatingSystem: "Web browser, Windows, Android",
   url: abs("/solutions/keepinv"),
-  image: abs("/assets/keep-inv-logo.png"),
+  image: abs("/assets/products/keep-inv-mark.png"),
   publisher: { "@id": ORG_ID },
-  offers: keepinvPricing
-    .map((tier) => {
-      if ("provisional" in tier && tier.provisional) return null;
-      const amount = tier.price.replace(/[^\d.]/g, "");
-      if (!amount) return null;
-      return {
-        "@type": "Offer",
-        name: tier.name,
-        description: tier.description,
-        price: amount,
-        priceCurrency: "PHP",
-        // A perpetual licence, not a subscription — the whole pitch.
-        category: "One-time licence",
-        availability: "https://schema.org/InStock",
-        seller: { "@id": ORG_ID },
-      };
-    })
-    .filter(Boolean),
+  offers: keepinvOffers.map((offer) => ({
+    "@type": "Offer",
+    name: offer.name,
+    description: offer.description,
+    price: offer.price,
+    priceCurrency: "PHP",
+    // A perpetual license, not a subscription. The whole pitch.
+    category: "One-time license",
+    availability: "https://schema.org/InStock",
+    seller: { "@id": ORG_ID },
+  })),
 };

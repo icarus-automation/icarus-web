@@ -12,12 +12,15 @@ const VIEWPORT = { once: true, margin: "-80px" } as const;
 /**
  * The philosophy on one fold. A left-aligned statement — laurel kicker, title,
  * and belief in the site's section-heading format — heads the fold; beneath it
- * the reasoning
- * runs down the left in two paragraphs with the legend below, while the proof
- * (a cumulative-cost line) sits on the right, its top aligned to the first
- * paragraph. Subscription climbs forever; the one-time license goes flat; the
- * shaded wedge is what a client keeps by owning. Kept on the folio ground so
- * the transparent navbar reads.
+ * the reasoning runs down the left in two paragraphs with the legend below,
+ * while the proof sits on the right, its top aligned to the first paragraph.
+ * Kept on the folio ground so the transparent navbar reads.
+ *
+ * The chart's x-axis is growth, not time — that is the whole point of the
+ * rewrite. Per-seat pricing is drawn as a staircase because that is how it is
+ * actually charged: it does not drift upward, it jumps on the day you hire.
+ * Our line steps once and holds, and the shaded wedge is what the growth would
+ * have cost anywhere else.
  */
 export function Manifesto() {
   const reduce = useReducedMotion();
@@ -77,9 +80,19 @@ export function Manifesto() {
 
             <Reveal delay={0.24}>
               <dl className="mt-9 space-y-6">
+                {/* `tone` finally does something: the label takes the colour of
+                    the line it names, so the legend and the chart agree. Both
+                    read as a legend entry either way — the colour reinforces
+                    which line is which, it is not the only thing saying so. */}
                 {philosophy.legend.map((item) => (
                   <div key={item.label}>
-                    <dt className="text-sm font-semibold text-blueprint-deep">
+                    <dt
+                      className={
+                        item.tone === "brand"
+                          ? "text-sm font-semibold text-blueprint-deep"
+                          : "text-sm font-semibold text-ink-mid"
+                      }
+                    >
                       {item.label}
                     </dt>
                     <dd className="text-sm text-ink-mid">{item.note}</dd>
@@ -96,14 +109,17 @@ export function Manifesto() {
                 viewBox="0 0 480 320"
                 className="block h-auto w-full max-w-full"
                 role="img"
-                aria-label="A cumulative-cost chart over five years. The subscription line climbs without stopping, while the one-time license steps up once and then stays flat. After the first year the subscription costs more, and the growing wedge between the two lines is what a client keeps by owning instead of renting."
+                aria-label="A chart of what you pay as the business grows. Per-seat pricing climbs in steps, jumping each time you add a person, a unit, or a property. Our line steps up once and then stays flat however large you get. The shaded wedge between them is what the growth would have cost you on per-seat pricing."
               >
-                {/* grid */}
+                {/* Grid. The verticals land on the staircase's risers, and 214
+                    is left out of the horizontals because our own line is
+                    plotted there — a rule under a plotted line reads as a
+                    smudge on it. */}
                 <g stroke="var(--color-ink)" strokeOpacity="0.06">
-                  {[70, 118, 166, 214].map((y) => (
+                  {[70, 118, 166].map((y) => (
                     <line key={y} x1="52" y1={y} x2="440" y2={y} />
                   ))}
-                  {[149, 246, 343].map((x) => (
+                  {[117, 246, 375].map((x) => (
                     <line key={x} x1={x} y1="44" x2={x} y2="262" />
                   ))}
                 </g>
@@ -114,25 +130,29 @@ export function Manifesto() {
                   <line x1="52" y1="262" x2="440" y2="262" />
                 </g>
 
-                {/* the wedge: what you keep by owning */}
+                {/* the wedge: what growing costs you on per-seat pricing.
+                    Traces the staircase itself rather than a smoothed triangle,
+                    so the shaded area is exactly the gap the line describes. */}
                 <motion.polygon
-                  points="147,214 440,66 440,214"
+                  points="181,214 181,197 246,197 246,164 311,164 311,131 375,131 375,99 440,99 440,66 440,214"
                   fill="var(--color-blueprint-deep)"
                   fillOpacity="0.1"
                   {...fade(reduce ? 0 : 1.1)}
                 />
 
-                {/* subscription: the endless climb */}
+                {/* per seat: a staircase, not a ramp — it jumps on the day you
+                    hire, it does not drift up between times. */}
                 <motion.polyline
-                  points="52,262 440,66"
+                  points="52,262 117,262 117,229 181,229 181,197 246,197 246,164 311,164 311,131 375,131 375,99 440,99 440,66"
                   fill="none"
                   stroke="var(--color-ink-mid)"
                   strokeWidth="2"
                   strokeLinecap="round"
+                  strokeLinejoin="round"
                   {...draw(1.5)}
                 />
 
-                {/* one-time: pay once, then flat */}
+                {/* ours: scoped once, then flat however big you get */}
                 <motion.polyline
                   points="52,262 52,214 440,214"
                   fill="none"
@@ -152,7 +172,7 @@ export function Manifesto() {
                     textAnchor="end"
                     className="fill-ink-mid font-sans text-[13px]"
                   >
-                    Still paying
+                    Priced per seat
                   </text>
 
                   <circle
@@ -167,7 +187,7 @@ export function Manifesto() {
                     textAnchor="end"
                     className="fill-blueprint-deep font-sans text-[13px] font-semibold"
                   >
-                    Paid once
+                    What we charge
                   </text>
 
                   <text
@@ -176,7 +196,7 @@ export function Manifesto() {
                     textAnchor="middle"
                     className="fill-ink-mid font-sans text-[12px]"
                   >
-                    What you keep
+                    What growth costs
                   </text>
                 </motion.g>
 
@@ -186,7 +206,7 @@ export function Manifesto() {
                   y="34"
                   className="fill-ink-mid font-sans text-[11px] tracking-[0.18em] uppercase"
                 >
-                  Total paid
+                  What you pay
                 </text>
                 <text
                   x="52"
@@ -201,7 +221,7 @@ export function Manifesto() {
                   textAnchor="end"
                   className="fill-ink-mid font-sans text-[11px]"
                 >
-                  Five years on
+                  Ten times bigger
                 </text>
               </svg>
             </figure>

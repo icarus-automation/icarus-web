@@ -58,7 +58,7 @@ export function Hero() {
               />
               <SunRays className="absolute top-[50%] left-[47%] size-[115%] -translate-x-1/2 -translate-y-1/2" />
               <Image
-                src="/assets/icarus-illustration.png"
+                src="/assets/illustrations/hero-icarus-rising.png"
                 alt="Icarus illustration, winged figure rising toward the sun"
                 fill
                 priority

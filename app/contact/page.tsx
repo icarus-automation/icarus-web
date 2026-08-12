@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, Clock, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { FacebookIcon } from "@/components/icons/facebook";
 import { site } from "@/content/site";
 import { Container } from "@/components/ui/container";
@@ -7,7 +7,6 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbs } from "@/lib/schema";
-import { cn } from "@/lib/utils";
 import { pageOpenGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -23,32 +22,35 @@ export const metadata: Metadata = {
   }),
 };
 
+/**
+ * Three, and every one of them is somewhere you can actually reach us. There is
+ * deliberately no office-hours or showroom row: we have neither to publish, and
+ * a contact list is the last place to pad.
+ *
+ * The longest value is the email, and it is the one that has to fit. In a 304px
+ * column it clears the row on one line, and `break-words` is the floor for the
+ * narrow phones where it would not.
+ */
 const channels = [
   {
-    icon: Mail,
-    label: "Email us",
-    value: site.email,
-    href: `mailto:${site.email}`,
-  },
-  {
+    icon: Phone,
     // Also published as `telephone` in the ProfessionalService schema. Google
     // wants the number it reads in structured data to be visible on the page.
-    icon: Phone,
     label: "Call or text",
     value: site.phoneDisplay,
     href: `tel:${site.phone}`,
   },
   {
-    icon: FacebookIcon,
-    label: "Message us on Facebook",
-    value: "Icarus.Automation",
-    href: site.facebook,
+    icon: Mail,
+    label: "Email",
+    value: site.email,
+    href: `mailto:${site.email}`,
   },
   {
-    icon: Clock,
-    label: "Response time",
-    value: "Within one business day",
-    href: null,
+    icon: FacebookIcon,
+    label: "Facebook",
+    value: "Icarus.Automation",
+    href: site.facebook,
   },
 ];
 
@@ -63,67 +65,76 @@ export default function ContactPage() {
         />
       </Container>
 
-      {/* Full-width booking calendar: tall enough that the embed never scrolls internally */}
-      <Container className="mt-12 max-w-7xl">
-        <Reveal>
-          <div className="overflow-hidden rounded-sm border border-ruling bg-white">
-            <iframe
-              src={site.bookingUrl}
-              title="Book a free demo with Icarus.Automation"
-              className="h-300 w-full md:h-275"
-              loading="lazy"
-            />
-          </div>
-        </Reveal>
-      </Container>
-
-      <Container className="mt-12 max-w-4xl">
-        <Reveal>
-          <p className="text-center text-sm text-ink-mid">
-            Prefer to reach out directly? These work too.
-          </p>
-        </Reveal>
-        <Stagger className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {channels.map((channel) => {
-            const content = (
-              <div
-                className={cn(
-                  "flex h-full items-start gap-3.5 rounded-sm border border-ruling bg-folio-raised p-4",
-                  channel.href && "transition-colors hover:border-ink/30",
-                )}
-              >
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-blueprint-tint text-blueprint-deep">
-                  <channel.icon className="size-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold text-ink">
-                    {channel.label}
-                  </p>
-                  <p className="truncate text-sm text-ink-mid">
-                    {channel.value}
-                  </p>
-                </div>
-              </div>
-            );
-            return (
-              <StaggerItem key={channel.label}>
-                {channel.href ? (
+      {/* Ways to reach us beside the calendar rather than stacked under it. The
+          embed used to run the full container at 1100px tall, which pushed every
+          other way of contacting us below the fold on the one page whose whole
+          job is being contactable. */}
+      <Container className="mt-12 sm:mt-14">
+        <div className="grid gap-10 lg:grid-cols-[19rem_1fr] lg:gap-14">
+          <div>
+            <Reveal>
+              <p className="text-xs font-semibold tracking-[0.25em] text-ink-mid uppercase">
+                Prefer to reach out directly?
+              </p>
+            </Reveal>
+            <Stagger as="ul" className="mt-6 space-y-5">
+              {channels.map((channel) => (
+                <StaggerItem as="li" key={channel.label}>
                   <a
                     href={channel.href}
-                    className="block h-full"
+                    className="group flex items-start gap-3.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blueprint-deep"
                     {...(channel.href.startsWith("http")
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
                   >
-                    {content}
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-blueprint-tint text-blueprint-deep">
+                      <channel.icon className="size-5" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-xs font-semibold tracking-[0.25em] text-ink-mid uppercase">
+                        {channel.label}
+                      </span>
+                      <span className="mt-1 block text-sm break-words text-ink transition-colors group-hover:text-blueprint-deep">
+                        {channel.value}
+                      </span>
+                    </span>
                   </a>
-                ) : (
-                  content
-                )}
-              </StaggerItem>
-            );
-          })}
-        </Stagger>
+                </StaggerItem>
+              ))}
+            </Stagger>
+            <Reveal delay={0.2}>
+              <p className="mt-7 border-t border-ruling pt-6 text-sm leading-relaxed text-pretty text-ink-mid">
+                All three reach us, and we reply within one business day.
+              </p>
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.1}>
+            {/*
+             * The embed is a fixed 1200px tall and cannot be measured from here,
+             * so this wrapper is the thing that scrolls: it clips the iframe to a
+             * readable height and takes the scrollbar itself. `overflow-x-hidden`
+             * pins it to one axis, which is the difference between a calendar you
+             * scroll and a calendar you can knock sideways on a trackpad.
+             *
+             * `data-lenis-prevent` matters. Lenis drives the page's scroll and
+             * would otherwise swallow the wheel event over this box and carry on
+             * scrolling the page behind it; the attribute is how Lenis is told to
+             * leave a nested scroller alone.
+             */}
+            <div
+              data-lenis-prevent
+              className="h-[540px] overflow-x-hidden overflow-y-auto rounded-sm border border-ruling bg-white sm:h-[640px]"
+            >
+              <iframe
+                src={site.bookingUrl}
+                title="Book a free demo with Icarus.Automation"
+                className="block h-300 w-full"
+                loading="lazy"
+              />
+            </div>
+          </Reveal>
+        </div>
       </Container>
     </section>
   );

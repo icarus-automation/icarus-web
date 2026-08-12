@@ -6,13 +6,13 @@
  * Everything here is a one-off derivation from assets already in the repo, so
  * this only needs re-running when one of those sources changes:
  *
- *   public/assets/og.png              -> public/assets/og/canvas.jpg
+ *   app/_assets/og-canvas-4800.png              -> public/assets/og/canvas.jpg
  *       The raw plate is 4800x2700 and ~6 MB. Facebook's scraper gives up on
  *       slow images, and og:image wants 1.91:1, so it is cover-cropped to
  *       1200x630 and squeezed to a JPEG the renderer can inline as a data URI
  *       without bloating every generated card.
  *
- *   public/assets/icarus-socials-pfp.png -> app/icon.png, app/apple-icon.png
+ *   app/_assets/brand-avatar-square-2048.png -> app/icon.png, app/apple-icon.png
  *       The stock create-next-app triangle shipped as app/favicon.ico. Google
  *       renders favicons in mobile results, so the brand mark replaces it.
  *
@@ -39,7 +39,7 @@ const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
 
 async function buildCanvas() {
-  const src = rel("public/assets/og.png");
+  const src = rel("app/_assets/og-canvas-4800.png");
   if (!existsSync(src)) {
     throw new Error(`missing OG plate at ${src}`);
   }
@@ -60,9 +60,9 @@ async function buildCanvas() {
 }
 
 async function buildIcons() {
-  const src = rel("public/assets/icarus-socials-pfp.png");
+  const src = rel("app/_assets/brand-avatar-square-2048.png");
   if (!existsSync(src)) {
-    console.warn("skip icons: no icarus-socials-pfp.png");
+    console.warn("skip icons: no app/_assets/brand-avatar-square-2048.png");
     return;
   }
 
@@ -141,7 +141,7 @@ async function buildIcons() {
 /**
  * The official logo lockup for the social cards.
  *
- * public/assets/brand-logo-white.png is already white on transparent, so unlike
+ * app/_assets/brand-lockup-white.png is already white on transparent, so unlike
  * the favicon source there is nothing to key — it only needs trimming to its
  * own ink and rasterising at 2x the size it renders at.
  *
@@ -150,7 +150,7 @@ async function buildIcons() {
  * not survive being squeezed into a 16px square.
  */
 async function buildLogo() {
-  const src = rel("public/assets/brand-logo-white.png");
+  const src = rel("app/_assets/brand-lockup-white.png");
   if (!existsSync(src)) {
     console.warn("skip logo: no brand-logo-white.png");
     return;

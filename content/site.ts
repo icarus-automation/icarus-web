@@ -13,7 +13,9 @@ export const site = {
   tagline: "Automation, custom systems & IoT for Philippine businesses",
   description:
     "Icarus.Automation builds n8n automations, custom web systems, IoT solutions, and affordable POS & inventory software for small businesses, startups, and corporations across the Philippines.",
-  email: "acegabriel0809@gmail.com",
+  // The only literal. The footer, /contact and the Organization schema all read
+  // this, and `lib/schema.ts` asserts it, so it has to stay visible on-page.
+  email: "operations@icarusautomation.tech",
   facebook: "https://www.facebook.com/profile.php?id=61582103931111",
   // E.164 for schema.org and tel: links; the spaced form is for display.
   phone: "+639917897907",
@@ -30,18 +32,44 @@ export const site = {
   },
 } as const;
 
-export const nav = [
-  { label: "Home", href: "/" },
+export type NavItem = {
+  label: string;
+  href: string;
+  /**
+   * Renders as a mega-menu trigger on desktop instead of a plain link, and as a
+   * labelled group in the mobile drawer. `href` is still the destination the
+   * mobile row and the active state use.
+   */
+  menu?: boolean;
+};
+
+// No "Home": the logotype is the home link, and the row has to fit a sixth
+// item plus the CTA at exactly 1024px, where the drawer breakpoint sits.
+// Industries follows Solutions — the product line is the thing we are known
+// for, the vertical is how someone who does not know us self-identifies.
+export const nav: readonly NavItem[] = [
   { label: "Solutions", href: "/solutions" },
+  { label: "Industries", href: "/industries/real-estate", menu: true },
   { label: "Philosophy", href: "/philosophy" },
   { label: "Success Stories", href: "/success-stories" },
   { label: "FAQ", href: "/faq" },
-  { label: "Contact", href: "/contact" },
-] as const;
+];
 
+/**
+ * Three, and the home grid renders all three — `lib/schema.ts` publishes this
+ * same list as the service catalog, so an entry that is not on the page must not
+ * be in here. Business Digitization was folded into Web & System Integration
+ * rather than dropped: migration and staff training are still work we do, and
+ * the FAQ says so on the page.
+ *
+ * `kicker` lives here rather than in the component so the label cannot drift out
+ * of step with the entry it labels.
+ */
 export const services = [
   {
     icon: "workflow",
+    kicker: "n8n + AI",
+    plate: "services-plate-1.png",
     title: "Workflow Automation",
     description:
       "n8n-powered automations that run your repeatable work: daily marketing posts with AI-generated content and images, lead routing, and reports.",
@@ -49,24 +77,21 @@ export const services = [
   },
   {
     icon: "globe",
+    kicker: "Web + systems",
+    plate: "services-plate-2.png",
     title: "Web & System Integration",
     description:
-      "Custom websites and internal systems built around how your business actually works, connected to the tools you already use.",
-    points: ["Custom web apps", "Internal workflow tools", "Third-party integrations"],
+      "Custom websites and internal systems built around how your business actually works, including moving what still lives on paper and in spreadsheets into them.",
+    points: ["Custom web apps", "Third-party integrations", "Migration and training"],
   },
   {
     icon: "cpu",
+    kicker: "Sensors + firmware",
+    plate: "services-plate-3.png",
     title: "IoT & Embedded",
     description:
       "Hardware that talks to your software. Sensors, embedded devices, and the firmware and dashboards that make them useful.",
     points: ["Sensor networks", "Embedded firmware", "Live dashboards"],
-  },
-  {
-    icon: "digitize",
-    title: "Business Digitization",
-    description:
-      "Turn spreadsheets, paper records, and manual processes into organized digital workflows built for your business.",
-    points: ["Process assessment", "Data migration and setup", "Staff onboarding and training"],
   },
 ] as const;
 
@@ -75,7 +100,7 @@ export const processSteps = [
     numeral: "I",
     title: "Discover",
     headline: "Find the updraft",
-    image: "/assets/icarus-step/icarus-1.png",
+    image: "/assets/illustrations/process-1-discover.png",
     alt: "Daedalus fitting Icarus with hand-built wings, the blueprint drawn before the flight",
     description:
       "A free demo and consultation. We map the repetitive work, bottlenecks, and systems slowing you down.",
@@ -84,7 +109,7 @@ export const processSteps = [
     numeral: "II",
     title: "Build",
     headline: "Forge the wings",
-    image: "/assets/icarus-step/icarus-2.png",
+    image: "/assets/illustrations/process-2-build.png",
     alt: "Icarus poised at the cliff's edge, wings fully spread, in the moment before launch",
     description:
       "We design and build your automation, system, or device, with your feedback in the loop at every step.",
@@ -93,7 +118,7 @@ export const processSteps = [
     numeral: "III",
     title: "Launch",
     headline: "Take to the sky",
-    image: "/assets/icarus-step/icarus-3.png",
+    image: "/assets/illustrations/process-3-launch.png",
     alt: "Icarus in open flight, wings caught full in the updraft",
     description:
       "We deploy, integrate hardware, migrate data, and train your team until everything runs on its own.",
@@ -102,7 +127,7 @@ export const processSteps = [
     numeral: "IV",
     title: "Support",
     headline: "Sustain the flight",
-    image: "/assets/icarus-step/icarus-4.png",
+    image: "/assets/illustrations/process-4-support.png",
     alt: "Icarus climbing steadily skyward, wings holding a sustained ascent",
     description:
       "We stay with you: monitoring, changes, and new requests as your business grows.",
@@ -145,23 +170,37 @@ export const faqs = [
   },
 ] as const;
 
+/**
+ * Rewritten 2026-08-10. The page used to argue "licensed, not subscribed" as a
+ * company-wide position, which was never a claim the whole business could carry
+ * and would break outright the day a product priced recurring.
+ *
+ * The argument now targets what actually costs a growing business money —
+ * per-seat, per-unit, per-property pricing — which is true of every product here
+ * regardless of how any one of them ends up priced. Keep Inv's one payment is
+ * cited as the worked example, not as the promise: it is a published, durable
+ * Keep Inv fact, and it stays one that only Keep Inv surfaces have to keep.
+ *
+ * Nothing here may state or imply a price for a product that has not settled on
+ * one.
+ */
 export const philosophy = {
-  kicker: "Licensed, not subscribed",
+  kicker: "Never priced by the head",
   title: "Our Philosophy",
-  lead: "Businesses shouldn't have to subscribe forever to use great software.",
-  body: "Great automation shouldn't require endless monthly payments. We keep pricing simple with a one-time license and no recurring subscription fees.",
+  lead: "You should never pay more for your software just because your business got bigger.",
+  body: "We used to put this as “never subscribe.” That was half right. Recurring is not the part of a software bill that hurts. Pricing that grows with you is.",
   contrast:
-    "Every subscription is a bill that never ends. A one-time license is a line that goes flat. The longer you run, the wider the gap, and it always falls in your favor.",
+    "Per seat, per unit, per property. Hire five people and the bill goes up. Take on another building and it goes up again. You end up charged for exactly the growth you bought the software to get. We don't price that way. Keep Inv is one payment and stays one payment, and where something genuinely has to be kept running we tell you what that costs up front. Never by the head.",
   legend: [
     {
       tone: "muted",
-      label: "Subscription",
-      note: "Pay every month. Stop paying, lose access.",
+      label: "Priced per seat",
+      note: "The bill tracks your headcount. Grow, and it grows with you.",
     },
     {
       tone: "brand",
-      label: "One-time license",
-      note: "Pay once. It's yours to keep.",
+      label: "Priced by the work",
+      note: "Scoped once, to what we build. It doesn't move when you hire.",
     },
   ],
 } as const;
