@@ -29,9 +29,9 @@ import { cn } from "@/lib/utils";
  * **Barcode and RFID are different setups and the cards must say so.** The two
  * middle bundles are barcode: a scanner reads one item at a time at the counter.
  * RFID is what audits a whole room in seconds, and it needs a handheld reader and
- * a tag on every item, which is the entire reason for the gap between ₱6,999 and
- * ₱29,999. A buyer who saw the RFID claim in the ad will assume it is in the
- * ₱3,499 box unless told otherwise, so both barcode cards say "no RFID" outright
+ * a tag on every item, which is the entire reason for the gap between ₱7,999 and
+ * ₱34,999. A buyer who saw the RFID claim in the ad will assume it is in the
+ * ₱4,499 box unless told otherwise, so both barcode cards say "no RFID" outright
  * rather than leaving it to be discovered after payment.
  *
  * **These figures are also published as schema.org Offers in `lib/schema.ts`.**
@@ -51,7 +51,7 @@ const packages = [
       "POS with receipt printing",
       "Barcode scanning and label printing",
       "RFID ready, reader sold separately",
-      "Runs on your own device",
+      "Cloud-based, works on any device",
       "Lifetime updates, no monthly fee",
     ],
     featured: false,
@@ -59,13 +59,14 @@ const packages = [
   {
     name: "Counter Bundle",
     subtitle: "Barcode setup",
-    price: "₱3,499",
+    price: "₱4,499",
     period: "one-time",
     description:
       "Everything you need to start ringing up sales, hardware included.",
     features: [
       "Keep Inv software license",
       "Thermal receipt printer",
+      "Barcode reader",
       "Starter rolls of thermal paper",
       "Barcode setup, no RFID",
       "Installed and configured for you",
@@ -75,13 +76,14 @@ const packages = [
   {
     name: "Counter & Stockroom",
     subtitle: "Barcode setup",
-    price: "₱6,999",
+    price: "₱7,999",
     period: "one-time",
     description:
       "Sell at the counter and label what’s on the shelf, out of the same system.",
     features: [
       "Keep Inv software license",
       "Thermal receipt printer",
+      "Barcode reader",
       "Label printer for stock and shelf labels",
       "Rolls for both printers",
       "Barcode setup, no RFID",
@@ -92,7 +94,7 @@ const packages = [
   {
     name: "RFID Sweep",
     subtitle: "RFID setup",
-    price: "₱29,999",
+    price: "₱34,999",
     period: "one-time",
     description:
       "The one that audits a whole room in seconds instead of one item at a time.",
@@ -147,7 +149,9 @@ export function KeepInvPricing() {
                   slack at the bottom anyway, and this only moves it upward. */}
               <div className="mt-4 flex min-h-7 items-center">
                 {pkg.featured && (
-                  <Badge className="whitespace-nowrap">Recommended</Badge>
+                  <Badge className="whitespace-nowrap text-[11px]">
+                    Recommended
+                  </Badge>
                 )}
               </div>
               {/* Geist Mono. The display face has no ₱ and would fall back

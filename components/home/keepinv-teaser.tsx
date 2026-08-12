@@ -16,7 +16,7 @@ const highlights = [
     icon: Wallet,
     title: "₱1,499 lifetime access",
     description:
-      "One payment, no subscription. Hardware bundles from ₱3,499.",
+      "One payment, no subscription. Hardware bundles from ₱4,499.",
   },
   {
     icon: ShieldCheck,

@@ -158,20 +158,20 @@ const keepinvOffers = [
   {
     name: "Counter Bundle",
     description:
-      "The Keep Inv software license, a thermal receipt printer, and starter rolls of thermal paper, installed and configured. A barcode setup; RFID is not included.",
-    price: "3499",
+      "The Keep Inv software license, a thermal receipt printer, a barcode reader, and starter rolls of thermal paper, installed and configured. A barcode setup; RFID is not included.",
+    price: "4499",
   },
   {
     name: "Counter & Stockroom",
     description:
-      "The Keep Inv software license, a thermal receipt printer, a label printer for stock and shelf labels, and rolls for both, installed and configured. A barcode setup; RFID is not included.",
-    price: "6999",
+      "The Keep Inv software license, a thermal receipt printer, a barcode reader, a label printer for stock and shelf labels, and rolls for both, installed and configured. A barcode setup; RFID is not included.",
+    price: "7999",
   },
   {
     name: "RFID Sweep",
     description:
       "The Keep Inv software license, a handheld RFID reader, 1,000 RFID tags, and a thermal receipt printer, installed and configured. Audits a whole room in seconds. No label printer: the tags replace shelf labels.",
-    price: "29999",
+    price: "34999",
   },
 ] as const;
 

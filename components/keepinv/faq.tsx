@@ -12,8 +12,8 @@ import { FaqAccordion } from "@/components/faq/accordion";
  * one, what if it doesn't do X, and can I start small.
  *
  * The RFID question is the one that costs money to get wrong. The ad talks about
- * auditing a room in seconds, so a reader assumes RFID is in the ₱3,499 box; it
- * is not, and the honest answer talks most of them out of the ₱29,999 one.
+ * auditing a room in seconds, so a reader assumes RFID is in the ₱4,499 box; it
+ * is not, and the honest answer talks most of them out of the ₱34,999 one.
  *
  * Exported because `app/solutions/keepinv/page.tsx` publishes the same list as
  * FAQPage structured data, and nothing may be asserted there that is not visible
