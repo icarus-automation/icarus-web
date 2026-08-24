@@ -45,15 +45,21 @@ export function IndustryWhatWeBuild({
         <Stagger as="ul" delay={0.1} className="mt-12 grid gap-5 lg:grid-cols-2">
           <StaggerItem as="li">
             <Link href={industrySolution.href} className={card}>
-              {/* The mark has its own baked dark background: cover the tile
-                  with it rather than padding a transparent logo onto a ground. */}
-              <span className="relative size-14 shrink-0 overflow-hidden rounded-sm bg-ink">
+              {/* The Leaseting mark was redrawn on transparency in Aug 2026.
+                  It gets a white tile and padding; the old baked-dark treatment
+                  (bg-ink + object-cover) now crops navy artwork onto navy, and
+                  is still correct only for Keep Inv. See `logoGround`. */}
+              <span className="relative size-14 shrink-0 overflow-hidden rounded-sm border border-ruling bg-white">
                 <Image
                   src={industrySolution.logo}
                   alt=""
                   fill
                   sizes="56px"
-                  className="object-cover"
+                  className={
+                    industrySolution.logoGround === "dark"
+                      ? "object-cover"
+                      : "object-contain p-2"
+                  }
                 />
               </span>
               <h3 className="mt-5 font-display text-2xl text-ink">
@@ -62,17 +68,19 @@ export function IndustryWhatWeBuild({
               <p className="mt-3 text-base leading-relaxed text-pretty text-ink-mid">
                 {industrySolution.description}
               </p>
+              {/* No status row. Leaseting carries no maturity label anywhere on
+                  the site (see content/leaseting.ts). The footer keeps the exact
+                  spacing of its neighbour so the two cards still read as peers —
+                  removing the chip must not also remove the rhythm. */}
               <div className="mt-auto pt-6">
-                <span className="flex items-center gap-2 border-t border-ruling pt-4 text-sm font-medium text-ink">
-                  <span aria-hidden className="size-1.5 rounded-sm bg-ink-mid/40" />
-                  {industrySolution.status}
-                </span>
-                {/* blueprint-pressed, not deep: deep measures 4.42:1 on
-                    folio-raised and fails AA at this size. Do not "restore" it. */}
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blueprint-pressed">
-                  Explore {industrySolution.name}
-                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </span>
+                <div className="border-t border-ruling pt-4">
+                  {/* blueprint-pressed, not deep: deep measures 4.42:1 on
+                      folio-raised and fails AA at this size. Do not "restore" it. */}
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-blueprint-pressed">
+                    Explore {industrySolution.name}
+                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                </div>
               </div>
             </Link>
           </StaggerItem>

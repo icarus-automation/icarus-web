@@ -34,12 +34,12 @@ export const ogCards = {
   },
 
   // Problem-led, matching how the hub card frames it in content/solutions.ts.
-  // No price in the sub: Leaseting is in development and deliberately has no
+  // No price in the sub: Leaseting is scoped per client and deliberately has no
   // public pricing.
   leaseting: {
     kicker: "Leaseting · Real-Estate Operations",
     lines: ["Property run on", { text: "spreadsheets?", accent: true }],
-    sub: "Units, tenants, leases, parking and revenue in one system. In development, so book an early demo.",
+    sub: "Units, tenants, leases, billing and collections in one system, scoped to your portfolio. Book a free demo.",
   },
 
   keepinv: {
@@ -55,7 +55,7 @@ export const ogCards = {
   realEstate: {
     kicker: "Real Estate · Philippines",
     lines: ["A spreadsheet", { text: "per building?", accent: true }],
-    sub: "Units, tenants, leases, parking and collections in one system, built around your portfolio.",
+    sub: "Units, tenants, leases, billing and collections in one system, built around your portfolio.",
     cta: "See what we build",
   },
 

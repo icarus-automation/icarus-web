@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -140,12 +141,24 @@ export function Navbar() {
       )}
     >
       <Container className="flex h-16 items-center justify-between sm:h-18">
+        {/* The lockup, not the typographic logotype — the wordmark and the
+            written name intentionally differ, so the alt text stays empty and
+            the accessible name comes from aria-label. Fixed height with `w-auto`:
+            the intrinsic 649x240 would otherwise letterbox inside a Next box. */}
         <Link
           href="/"
-          className="font-display text-lg tracking-wide text-ink"
+          className="flex items-center"
           aria-label={`${site.name}, home`}
         >
-          Icarus<span className="text-blueprint-deep">.Automation</span>
+          <Image
+            src="/assets/brand/lockup-ink.png"
+            alt=""
+            width={649}
+            height={240}
+            priority
+            sizes="110px"
+            className="h-9 w-auto sm:h-10"
+          />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">

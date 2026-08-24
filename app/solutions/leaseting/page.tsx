@@ -7,6 +7,7 @@ import { Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SolutionDetailHero } from "@/components/solutions/detail-hero";
 import { SolutionModuleGrid } from "@/components/solutions/module-grid";
 import { LeasetingShowcase } from "@/components/leaseting/showcase";
+import { LeasetingKitPreview } from "@/components/leaseting/kit-preview";
 import { LeasetingKit } from "@/components/leaseting/kit";
 import { CtaBand } from "@/components/home/cta-band";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -16,7 +17,7 @@ import { pageOpenGraph } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Leaseting: Real-Estate Operations System",
   description:
-    "One system for Philippine property teams: units, tenants, leases, parking and revenue, unified and fitted to how you run. In development; book an early demo.",
+    "One system for Philippine property teams: units, tenants, leases, billing and collections, unified and fitted to how you run. Book a free demo.",
   alternates: { canonical: "/solutions/leaseting" },
   openGraph: pageOpenGraph({
     title: "Property run on spreadsheets?",
@@ -37,13 +38,16 @@ export default function LeasetingPage() {
           { name: leaseting.name, path: "/solutions/leaseting" },
         ])}
       />
+      {/* The hero's second column is Kit, not the product mark. A mark in a
+          4:3 box repeats the h1 beside it; Kit working is the one thing on this
+          page a spreadsheet cannot answer, and it belongs in the fold. */}
       <SolutionDetailHero
         name={leaseting.name}
         logo={leaseting.logo}
-        darkLogo
-        status={leaseting.status}
+        logoGround={leaseting.logoGround}
         oneLiner={leaseting.oneLiner}
         description={leaseting.description}
+        aside={<LeasetingKitPreview />}
       />
 
       {/* Bands alternate folio / raised the whole way down: hero, showcase,

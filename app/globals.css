@@ -36,6 +36,18 @@
     }
   }
 
+  /* The Leaseting carousel's autoplay countdown, drawn as the active tab's
+     underline. A CSS animation rather than a motion value because pausing it is
+     one property (`animation-play-state`) and restarting it is one `key`. */
+  @keyframes carousel-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
   @keyframes marquee {
     from {
       transform: translateX(0);
@@ -68,6 +80,49 @@ body {
 ::selection {
   background: var(--color-blueprint);
   color: #ffffff;
+}
+
+/* Scrollbar. A ruling line that happens to move: 8px, no track, no arrows, and
+   2px corners like everything else (The 2px Rule — a pill here would be the one
+   round thing on the site). The thumb is Ink Mid at 35%, mixed rather than
+   hardcoded so it tracks the token; it goes to full Ink Mid on hover, so the
+   control answers when addressed like every other control here.
+   `scrollbar-color` covers Firefox, where the ::-webkit rules do nothing, and a
+   browser too old for color-mix simply keeps its own scrollbar. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-ink-mid) 35%, transparent)
+    transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-ink-mid) 35%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-mid);
+}
+
+/* A horizontal rail that scrolls on narrow screens — the Leaseting carousel's
+   tab strip. The page's own 8px scrollbar sitting under a row of four tabs is
+   worse than no affordance: the strip is one line by design, and what says
+   "there is more" is the active marker moving along it. */
+.rail {
+  scrollbar-width: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
 }
 
 /* Greek key (meander) band — used as section/footer accent border */

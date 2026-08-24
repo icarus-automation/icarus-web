@@ -12,6 +12,10 @@
  *       1200x630 and squeezed to a JPEG the renderer can inline as a data URI
  *       without bloating every generated card.
  *
+ *   app/_assets/brand-lockup-white.png -> public/assets/brand/lockup-{ink,white}.png
+ *       The navbar and footer lockups. Same master as the card logo above, but
+ *       re-inked per ground rather than filtered in CSS.
+ *
  *   app/_assets/brand-avatar-square-2048.png -> app/icon.png, app/apple-icon.png
  *       The stock create-next-app triangle shipped as app/favicon.ico. Google
  *       renders favicons in mobile results, so the brand mark replaces it.
@@ -173,6 +177,67 @@ async function buildLogo() {
   );
 }
 
+/**
+ * The lockup as the site itself renders it — the navbar and the footer, not the
+ * social cards.
+ *
+ * Two files from one master, because the lockup appears on both grounds and a
+ * CSS filter is not an option: `invert()` on a photographic-weight PNG costs a
+ * compositing layer on every scroll frame, and the mark has to be exactly Ink,
+ * not "black". The master is a white silhouette on transparent, so re-inking is
+ * a flood of the colour through the existing alpha — the letterforms are never
+ * resampled.
+ *
+ * 240px tall is 6x the 40px the navbar renders it at, which is more headroom
+ * than any display needs; flat two-colour art costs almost nothing to store at
+ * that size and it means a future larger placement needs no regeneration.
+ */
+const LOCKUP_HEIGHT = 240;
+
+async function buildLockups() {
+  const src = rel("app/_assets/brand-lockup-white.png");
+  if (!existsSync(src)) {
+    console.warn("skip lockups: no app/_assets/brand-lockup-white.png");
+    return;
+  }
+
+  await mkdir(rel("public/assets/brand"), { recursive: true });
+
+  // Trim first: the master carries transparent margin, and a lockup sized by a
+  // box that is mostly empty reads smaller than the type beside it.
+  const art = await sharp(src)
+    .trim({ threshold: 1 })
+    .resize({ height: LOCKUP_HEIGHT })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  const { width, height, channels } = art.info;
+
+  for (const [name, [r, g, b]] of [
+    // Ink, not #000 — see the Neutral palette note in DESIGN.md. Pure black
+    // beside ink-coloured nav links reads as a foreign asset dropped in.
+    ["lockup-ink", [0x0a, 0x1b, 0x2e]],
+    ["lockup-white", [0xff, 0xff, 0xff]],
+  ]) {
+    const px = Buffer.from(art.data);
+    for (let i = 0; i < px.length; i += channels) {
+      px[i] = r;
+      px[i + 1] = g;
+      px[i + 2] = b;
+    }
+
+    const out = rel(`public/assets/brand/${name}.png`);
+    const info = await sharp(px, { raw: { width, height, channels } })
+      .png({ compressionLevel: 9, palette: true })
+      .toFile(out);
+
+    console.log(
+      `lockup   ${String(info.width).padStart(4)}x${info.height}    ${(info.size / 1024).toFixed(0)} KB  -> public/assets/brand/${name}.png  (ratio ${(info.width / info.height).toFixed(3)})`,
+    );
+  }
+}
+
 async function buildFonts() {
   await mkdir(rel("app/fonts"), { recursive: true });
 
@@ -239,6 +304,7 @@ async function report() {
 
 await buildCanvas();
 await buildLogo();
+await buildLockups();
 await buildIcons();
 await buildFonts();
 await report();

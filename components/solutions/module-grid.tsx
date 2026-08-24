@@ -32,12 +32,18 @@ export function SolutionModuleGrid({
     <section className={muted ? "bg-folio-raised py-20 sm:py-28" : "py-20 sm:py-28"}>
       <Container>
         <SectionHeading eyebrow={eyebrow} title={title} subtitle={subtitle} />
-        <Stagger as="ul" className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Wrapping flex, not a grid, and the same shape `solutions-index.tsx`
+            uses. A grid leaves an incomplete last row hanging against the left
+            edge, which under a centred heading reads as a missing card rather
+            than as the end of the list — visible the day Leaseting dropped from
+            six modules to five. Full rows are unaffected; only a short last row
+            centres. */}
+        <Stagger as="ul" className="mt-14 flex flex-wrap justify-center gap-5">
           {items.map((item) => (
             <StaggerItem
               as="li"
               key={item.title}
-              className="rounded-sm border border-ruling bg-white p-6"
+              className="w-full rounded-sm border border-ruling bg-white p-6 sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]"
             >
               <div className="flex size-11 items-center justify-center rounded-sm bg-blueprint-tint text-blueprint-deep">
                 <item.icon className="size-5" strokeWidth={1.75} />

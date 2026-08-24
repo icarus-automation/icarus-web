@@ -4,8 +4,11 @@
 // else — the grid centres whatever is in the list, so two entries and six both
 // read as deliberate.
 //
-// Only things we have actually built belong on this list, and `status` is never
-// dressed up: Leaseting says "In development" because that is where it is.
+// Only things we have actually built belong on this list. `status` is optional
+// and means one thing: "Live" — there is a public way to buy this today. Keep
+// Inv has one; Leaseting does not, and rather than invent a maturity label for
+// it the field is simply left off. A card with no status is not missing data,
+// it is a card whose pricing line is the only availability fact worth stating.
 // Leaseting also carries no figure in `pricing` — every deployment is scoped
 // to the client, so the number comes out of the demo, never off this page.
 
@@ -29,7 +32,7 @@ export type Solution = {
   /** Opens by naming who it is for, then what it does. Around 20-25 words. */
   blurb: string;
   /** Where the product actually is today. */
-  status: "Live" | "In development";
+  status?: "Live";
   /** Money in plain language. A peso figure only where one is published. */
   pricing: string;
   href: string;
@@ -54,8 +57,8 @@ export const solutions: Solution[] = [
   {
     name: "Leaseting",
     blurb:
-      "For property teams whose real system is still a spreadsheet. Units, tenants, leases, parking, and the month-end billing run, all in one place.",
-    status: "In development",
+      "For property teams whose real system is still a spreadsheet. Units, tenants, leases, and the month-end billing run, all in one place.",
+    // No `status`: see the note above the type.
     pricing: "Quoted after the demo",
     href: "/solutions/leaseting",
     logo: "/assets/products/leaseting-mark.png",

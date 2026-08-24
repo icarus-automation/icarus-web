@@ -10,7 +10,6 @@ import { site } from "@/content/site";
 import { Container } from "@/components/ui/container";
 import { Laurel } from "@/components/greek/laurel";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
-import { cn } from "@/lib/utils";
 
 /**
  * The whole /solutions body: title, one paragraph, the grid.
@@ -88,19 +87,21 @@ export function SolutionsIndex() {
                   </p>
 
                   <div className="mt-auto pt-6">
+                    {/* `status` is optional and only Keep Inv carries one —
+                        see the note in content/solutions.ts. A card without it
+                        shows its pricing alone rather than an empty chip or an
+                        invented maturity label; `justify-between` puts the one
+                        remaining fact on the left, where the eye already is. */}
                     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-ruling pt-4 text-sm">
-                      <span className="inline-flex items-center gap-2 font-medium text-ink">
-                        <span
-                          aria-hidden
-                          className={cn(
-                            "size-1.5 rounded-sm",
-                            solution.status === "Live"
-                              ? "bg-blueprint-deep"
-                              : "bg-ink-mid/40",
-                          )}
-                        />
-                        {solution.status}
-                      </span>
+                      {solution.status && (
+                        <span className="inline-flex items-center gap-2 font-medium text-ink">
+                          <span
+                            aria-hidden
+                            className="size-1.5 rounded-sm bg-blueprint-deep"
+                          />
+                          {solution.status}
+                        </span>
+                      )}
                       <span className="text-ink-mid">{solution.pricing}</span>
                     </div>
                     {/* blueprint-pressed, not blueprint-deep: deep measures

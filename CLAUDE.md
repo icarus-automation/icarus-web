@@ -48,6 +48,56 @@ change the other** — Google prints what it finds in structured data, so the tw
 disagreeing is worse than either number alone. Never publish a package whose price is
 still a placeholder: leave it out of the `Offer` list entirely.
 
+## App screenshots are sized by the box, not by the file
+
+`/solutions/leaseting` renders 1917px captures at 1x. In a full-container frame
+(1088 CSS px) that is already an *upscale* on a retina display; in a half-width
+frame (~532px) it squeezes the app's 14px UI text down to about 4px. That was the
+whole of the page's "the mockups look pixelated" problem — not the captures.
+
+So: **app screenshots run the full container width**, never two up. They also
+carry `quality={90}`, because Next re-encodes to WebP at 75 by default, which is
+tuned for photographs and smears 1px UI strokes. Any value used in a `quality`
+prop must be listed in `images.qualities` in `next.config.ts` or the build
+rejects it.
+
+Four of those stacked cost three screens of scroll, so `/solutions/leaseting`
+shows them **one at a time in a carousel** (`components/leaseting/showcase.tsx`) —
+full width kept, one screen spent. Do not "improve" it into the peeking-slides
+carousel it was modelled on: that reference used phone art, which can afford to
+give away 15% of its width, and a 16:9 capture cannot.
+
+The captures are 1x and therefore upscaled in that box on a retina display.
+Reviewed and accepted — do not file it as a bug. If a 2x recapture ever lands,
+drop it in at the same path and update `w`/`h` in `content/leaseting.ts`.
+
+## Pending work on the Leaseting pages
+
+`docs/leaseting-asset-handoff.md` is the current handoff for `/solutions/leaseting`
+and `/industries/real-estate`. Read it before touching either page: it lists the
+assets still to land, where each one goes, and the decisions that are settled and
+must not be reopened. Delete it once those assets are in.
+
+## How we describe where a product is
+
+`status` on a solution names **how a buyer gets it**, never how finished it is.
+"Live" means there is a public way to buy it today — that is Keep Inv and nothing
+else. Leaseting is "Rolling out": true, since we are deploying it, and it does not
+ask a reader to discount what they are looking at.
+
+**"In development" must not appear anywhere a visitor can read it** — not in a
+badge, a metadata description, an OG `sub`, or body copy. That was swept out on
+2026-08-24 and should stay out. Two things it is not permission for: claiming
+availability, pricing, uptime or customers Leaseting does not have (see
+PRODUCT.md), and shipping an unbuilt feature unmarked. Where an unreleased
+capability genuinely earns a mention, it carries a "Coming next" marker — the
+Kit ID-reading line is the only one, and the marker is what keeps it honest.
+
+Only ship a module or a named pain we actually answer. Parking left the Leaseting
+grid on 2026-08-24 because it is a separate system, and "Parking on paper" left
+the Real Estate pains list with it: agreeing with a reader about a problem and
+then offering nothing for it is worse than not raising it.
+
 ## SEO and social cards
 
 `content/site.ts` holds the canonical origin (`site.url`). `metadataBase`, every
@@ -69,7 +119,8 @@ Social cards are generated, not designed by hand:
   mark together, so nothing is set in type beside it. It is white on transparent and
   needs no keying. If it's ever replaced, take the new aspect ratio from the
   `npm run og` output and update `LOGO_RATIO` in `lib/og.tsx`, or it will render
-  stretched.
+  stretched. The same replacement flows into the navbar and footer lockups
+  automatically; nothing else needs touching.
 
 Page metadata must build its `openGraph` through `pageOpenGraph()` in `lib/seo.ts`.
 Next replaces the whole `openGraph` field rather than merging it, so a page that
@@ -86,11 +137,19 @@ named for what it is:
 
 | Folder | Holds |
 |---|---|
-| `brand/` | the lockup |
+| `brand/` | **generated** — the navbar and footer lockups, see `npm run og` |
 | `illustrations/` | hero, the four `process-*` steps, the three `services-plate-*` slices, the classical busts used as review avatars |
 | `products/` | product marks, plus `leaseting/` for its app screenshots and Kit art |
 | `thumbnails/` | the solution plates on `/solutions`, 1619×971 Canva exports shown whole — see the README in that folder before replacing one |
 | `og/`, `trusted-by/` | **generated** — never hand-edit, see `npm run og` / `npm run logos` |
+
+The two product marks need **opposite** treatments and this is a property of the
+artwork, not a style choice: Keep Inv's mark is a raster with a baked dark
+background and covers a `bg-ink` tile; Leaseting's was redrawn on transparency in
+Aug 2026 and is padded onto a light one. `logoGround` in `content/leaseting.ts`
+carries it, and every surface that renders a mark reads it. Do not hardcode
+`bg-ink` + `object-cover` for a mark again — that combination crops navy artwork
+onto a navy ground, which is how it broke last time.
 
 `app/_assets/` is the other half and is **not served**: build-only masters, plus
 `reference/` for source art and superseded files. The leading underscore is Next's
@@ -115,6 +174,12 @@ silently goes stale. Screenshots and illustrations are rendered directly, so the
   1200×630 plate the cards are composed on.
 - `app/_assets/brand-lockup-white.png` → `public/assets/og/logo.png`, the lockup on the
   cards. Trim and resize only; it is already white on transparent.
+- the same master → `public/assets/brand/lockup-ink.png` and `lockup-white.png`, the
+  navbar and footer lockups. Two files rather than one plus a CSS `invert()`: the
+  filter costs a compositing layer on every scroll frame, and the navbar mark has to
+  be exactly Ink, not black. Re-inking floods the colour through the existing alpha,
+  so the letterforms are never resampled. Both are 240px tall — six times the 40px the
+  navbar renders at, which costs nothing for flat two-colour art.
 - `app/_assets/brand-avatar-square-2048.png` → `app/icon.png`, `app/apple-icon.png`,
   `app/favicon.ico`. The portrait mark, not the wide lockup — a wordmark does not
   survive a 16px square.
