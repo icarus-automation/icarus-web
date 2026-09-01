@@ -60,9 +60,14 @@ export default function KeepInvPage() {
       <KeepInvTestimonials />
       <KeepInvPricing />
       <KeepInvFaq />
+      {/* No reassurance strip on this page, unlike the Leaseting and Real Estate
+          CTAs. Those pages answer price, migration and timeline for the first
+          time at the button; here the hero assurances, the pricing band and six
+          FAQ answers have already covered all three, and a fourth pass would be
+          the repetition the rest of this rewrite removed. */}
       <CtaBand
         title="See Keep Inv on your own counter"
-        subtitle="Book a free demo and we’ll walk you through the POS, inventory, and RFID auditing with your own products."
+        subtitle="We’ll walk you through the POS, inventory and RFID auditing using your own products."
       />
     </>
   );

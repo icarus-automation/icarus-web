@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "Software running in Philippine businesses today. Keep Inv for inventory and POS, Leaseting for property operations, and custom automation, systems and IoT for everything else.",
   alternates: { canonical: "/solutions" },
   openGraph: pageOpenGraph({
-    title: "Systems that run real businesses",
+    title: "Software already running in Philippine businesses",
     description:
       "Keep Inv for inventory and POS, Leaseting for property operations, and custom builds for everything else.",
     url: "/solutions",
@@ -29,9 +29,13 @@ export default function SolutionsPage() {
     <>
       <JsonLd data={breadcrumbs([{ name: "Solutions", path: "/solutions" }])} />
       <SolutionsIndex />
+      {/* No reassurance strip here, unlike the vertical and product pages: the
+          cards above already state pricing and availability, and repeating them
+          under the button is the repetition those pages added the strip to
+          avoid needing. */}
       <CtaBand
         title="Which one sounds like your business?"
-        subtitle="Book a free demo and we’ll walk you through the one that fits, using your own business as the example. Thirty minutes, no obligation."
+        subtitle="Thirty minutes, your own business as the example, no obligation."
       />
     </>
   );

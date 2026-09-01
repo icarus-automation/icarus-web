@@ -151,6 +151,23 @@ html {
     );
 }
 
+/* Home hero figure, desktop only.
+
+   The hero band and the client logo strip under it have to close inside one
+   screen. Everything else in the band is type, and type that shrinks to fit a
+   window is type nobody sized, so the illustration is the element that yields.
+
+   Height budget: 15rem for the logo strip, 9rem for the hero's own padding, and
+   the rest is the figure. It is width-capped rather than height-capped because
+   the box is width-driven (aspect-4/5 derives the height), so the cap is the
+   budgeted height times 4/5. 24rem is where it stops growing on a tall monitor,
+   which is the width the column gave it before any of this. */
+@media (min-width: 1024px) {
+  .hero-figure {
+    max-width: min(24rem, calc((100svh - 25rem) * 0.8));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

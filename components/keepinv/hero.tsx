@@ -38,10 +38,13 @@ export function KeepInvHero() {
                   Inventory and POS you pay for once
                 </span>
               </h1>
+              {/* Two clauses, not four. The old 31-word version also carried the
+                  price and the no-subscription line, which are the two assurances
+                  sitting directly beneath the buttons — a cold reader got the
+                  same two facts twice before scrolling once. */}
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-ink-mid">
-                A modern inventory system with a POS built in. Ring up sales,
-                track every item, and sweep a whole stockroom with an RFID reader
-                in seconds, so nothing walks out unaccounted for.
+                Ring up sales, track every item, and sweep a whole stockroom with
+                an RFID reader in seconds.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Button href={site.cta.href} size="lg">

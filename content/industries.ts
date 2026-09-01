@@ -8,11 +8,11 @@ import { leaseting, type LogoGround } from "./leaseting";
  *
  * Two states, and `href` is the whole of it: an industry with a page is a link,
  * an industry without one is a row you can read and not click. There is
- * deliberately no `comingSoon` flag — two sources for one fact drift apart.
+ * deliberately no `comingSoon` flag; two sources for one fact drift apart.
  */
 
 /**
- * The names in content/clients.generated.ts, as a literal union — so a typo in
+ * The names in content/clients.generated.ts, as a literal union, so a typo in
  * an industry's `clients` is a build error rather than a logo that silently
  * fails to appear.
  *
@@ -30,7 +30,7 @@ const byName = (names: readonly ClientName[]) =>
  * would recognise, never as a feature we happen to sell.
  *
  * `numeral` indexes the list the way clauses are indexed on a working document.
- * It is not a sequence — these do not happen in order, and nothing downstream
+ * It is not a sequence. These do not happen in order, and nothing downstream
  * may treat them as steps.
  */
 type Pain = {
@@ -62,37 +62,61 @@ export type LiveIndustry = IndustryCommon & {
     title: string;
     accent: string;
     subtitle: string;
+    /**
+     * `subtitle` is optional on every band below, and mostly absent. A band that
+     * needs a sentence between its heading and its list is usually a band whose
+     * heading is not doing its job. Fix the heading rather than adding the
+     * sentence back.
+     */
     pains: {
       eyebrow: string;
       title: string;
       accent: string;
-      subtitle: string;
+      subtitle?: string;
       items: Pain[];
     };
     build: {
       title: string;
       accent: string;
-      subtitle: string;
+      subtitle?: string;
+      /**
+       * The first card's copy. Deliberately NOT `leaseting.description`, which it
+       * borrowed until 2026-08-26: that string is the scope line under the
+       * Leaseting h1, and this card sits two bands under a hero that already made
+       * the scope claim. Same product, two surfaces, two jobs; sharing the
+       * sentence meant improving one page always damaged the other. The facts
+       * (`name`, `logo`, `logoGround`) still come from the product; only the copy
+       * is local.
+       */
+      product: { description: string };
       /** The second card: the work that is not a product. */
       custom: { title: string; description: string; cta: string };
     };
     /**
      * The assistant band. Every claim here has to be something the shipped
-     * build does today — it is the one place on an industry page making a
+     * build does today. It is the one place on an industry page making a
      * capability claim rather than a positioning one, and the artifact beside
      * it is a real generated file, so a reader can check the two against each
      * other.
      */
     intelligence: {
+      eyebrow: string;
       title: string;
       accent: string;
-      subtitle: string;
+      subtitle?: string;
       items: { title: string; description: string }[];
       artifact: { src: string; w: number; h: number; alt: string; caption: string };
       cta: string;
     };
-    proof: { title: string; subtitle: string };
-    cta: { title: string; subtitle: string };
+    proof: { title: string; subtitle?: string };
+    /**
+     * `reassurance` is the objection handling, and it belongs at the CTA rather
+     * than in a band of its own: the three things that stop a property manager
+     * booking are price shape, migration effort and how long it takes, and they
+     * stop them at the moment they are deciding, not four screens earlier.
+     * Every line has to be a fact from PRODUCT.md, never a softener.
+     */
+    cta: { title: string; subtitle: string; reassurance: readonly string[] };
   };
 };
 
@@ -122,41 +146,48 @@ export const realEstate: LiveIndustry = {
 
   page: {
     kicker: "Real Estate",
-    title: "Property, run from",
-    accent: "one system",
+    // The h1 names the three nouns a property manager actually thinks in, then
+    // resolves them. The sharpest fact we own (the month-end run takes a week
+    // by hand) used to sit in a card three bands down, where a skimmer never
+    // reached it. It is the subtitle now, and it is the only number-shaped claim
+    // above the fold on purpose.
+    title: "Every unit, tenant and payment",
+    accent: "in one system",
     subtitle:
-      "Units, tenants, leases, billing and collections for Philippine property teams. Built around your portfolio, not forced into a template.",
+      "Built for Philippine property teams. Month-end billing runs in one pass instead of a week.",
 
     // Symptoms, in the order a property manager would list them if you asked
-    // what eats the week. No solution named here — that is the next band's job.
+    // what eats the week. No solution named here; that is the next band's job.
     //
     // Three, not four: "Parking on paper" went with the Parking module on
     // 2026-08-24. Naming a pain we have no answer for is worse than not raising
-    // it — the reader agrees with us and then finds nothing for it.
+    // it. The reader agrees with us and then finds nothing for it.
+    //
+    // One line each, and no band subtitle. This band's job is recognition, not
+    // persuasion: the title is what the reader nods at, and a second and third
+    // sentence of elaboration is read by nobody who already agreed at the title.
     pains: {
       eyebrow: "Sound familiar?",
-      title: "What a property team",
-      accent: "loses the week to",
-      subtitle:
-        "None of this is a software problem until you see how much of the month it takes.",
+      title: "Three things that eat",
+      accent: "the property week",
       items: [
         {
           numeral: "I",
           title: "A spreadsheet per building",
           description:
-            "Every property ends up with its own file, its own format, and its own one person who actually understands it.",
+            "One file per property, one format each, and one person who understands it.",
         },
         {
           numeral: "II",
           title: "Renewals found late",
           description:
-            "A lease expiry surfaces when the tenant brings it up, not sixty days out while there is still room to negotiate.",
+            "You hear a lease is up from the tenant, not sixty days out.",
         },
         {
           numeral: "III",
           title: "Collections chased in chat",
           description:
-            "Dues tracked across Viber threads. No ledger, no history, and no way to see who is behind at a glance.",
+            "Dues in Viber threads. No ledger, no way to see who’s behind.",
         },
       ],
     },
@@ -164,12 +195,16 @@ export const realEstate: LiveIndustry = {
     build: {
       title: "What we build for",
       accent: "property teams",
-      subtitle:
-        "A system for the operation, and automation for the parts around it that never fit in one.",
+      // No subtitle: it said "a system, and automation around it", which is the
+      // two cards directly beneath it read aloud.
+      product: {
+        description:
+          "Our own property system. Units, leases and the month-end billing run, fitted to your portfolio.",
+      },
       custom: {
         title: "Custom automation & integrations",
         description:
-          "The work either side of the system: statements generated and sent on schedule, reminders that go out without anyone remembering, and your existing accounting or bank records wired in instead of retyped.",
+          "Statements sent on schedule. Reminders that fire on their own. Your accounting records wired in, not retyped.",
         cta: "Tell us what you run",
       },
     },
@@ -178,32 +213,45 @@ export const realEstate: LiveIndustry = {
      * Kit, stated as the difference between a record system and one that acts.
      * This band exists because "we will digitise your spreadsheets" is what
      * every competitor in this market says, and it is no longer what we are
-     * selling — the assistant reads the records back, answers against them, and
+     * selling. The assistant reads the records back, answers against them, and
      * returns a finished file.
      *
-     * The heading line is fixed wording and is used on /solutions/leaseting too,
-     * in the eyebrow slot rather than the heading. One line, two registers.
+     * "From digital to intelligent enterprise systems" is the positioning line
+     * and it now runs as the EYEBROW here, matching /solutions/leaseting rather
+     * than contrasting with it. It was the h2 until 2026-08-26, and as an h2 it
+     * was the one piece of vendor language on a page written in a property
+     * manager's own words, the thing a skimmer's eye lands on hardest, spent on
+     * a phrase that describes us. The h2 is the concrete promise instead, and the
+     * artifact beside it is the literal answer to the sentence.
+     *
+     * Kit is NAMED here, in the subtitle and in every item title. It was "It"
+     * throughout until 2026-08-26, while the link at the foot of the band read
+     * "See how Kit works". A reader met the name for the first time in the one
+     * place it was supposed to be a reason to click.
      */
     intelligence: {
-      title: "From digital to",
-      accent: "intelligent enterprise systems",
-      subtitle:
-        "Getting the records off the spreadsheet is the easy half, and everyone offers it. The half that gives you the week back is a system that reads those records on its own, answers in plain language, and hands you the finished document.",
+      eyebrow: "From digital to intelligent enterprise systems",
+      title: "Ask who’s behind.",
+      accent: "Get the notice back.",
+      // Introduces Kit and nothing else. The eyebrow above it carries the
+      // positioning, the three items prove it, and the artifact is the evidence.
+      // A subtitle that argued as well would be the band said four times.
+      subtitle: "Kit is the assistant built into Leaseting. It does the remembering.",
       items: [
         {
-          title: "It watches the portfolio",
+          title: "Kit watches the portfolio",
           description:
-            "Overdue rent, a lease sixty days from expiry, a unit that has been empty too long. Raised on a nightly sweep, before anyone thinks to go looking.",
+            "Overdue rent, a lease sixty days out, a unit sitting empty. Raised nightly, before anyone goes looking.",
         },
         {
-          title: "It answers from your own records",
+          title: "Kit answers from your records",
           description:
-            "Ask who is behind this month and it reads your ledger, not a help article. It says what it counted, and tells you to check the figures before you act on them.",
+            "Ask who’s behind this month and it reads your ledger, not a help article.",
         },
         {
-          title: "It writes the document",
+          title: "Kit writes the document",
           description:
-            "A notice on your letterhead, or a spreadsheet of every tenant carrying a balance. Asked for in one sentence, returned as a file that is ready to send.",
+            "One sentence in, a finished file out. On your letterhead, ready to send.",
         },
       ],
       artifact: {
@@ -212,27 +260,38 @@ export const realEstate: LiveIndustry = {
         h: 834,
         alt: "A generated Notice of Unpaid Balance: letterhead, tenant, unit, due date and balance, a short request for payment, and a prepared-by and received-by signature block.",
         caption:
-          "Not a chat reply. A notice of unpaid balance on your letterhead, with the signature block the tenant has to sign, produced from one sentence.",
+          "Not a chat reply. A real notice, signature block and all, from one sentence.",
       },
       cta: "See how Kit works",
     },
 
     proof: {
-      title: "Property teams already with us",
-      subtitle:
-        "Real portfolios, real unit counts. We will walk you through what we built for them on the call.",
+      title: "Property teams we build for",
+      subtitle: "We’ll walk you through each one on the call.",
     },
 
+    // "Bring us one building" is the ask, not "book a demo": a single building is
+    // a commitment a property manager can say yes to without checking with
+    // anyone, and it is what actually happens on the call.
     cta: {
-      title: "See it against your portfolio",
+      title: "Bring us one building",
       subtitle:
-        "Book a free demo and bring one building. We will map your units, tenants, leases and collections to it while you watch. No obligation.",
+        "We’ll map its units, tenants, leases and collections while you watch. Free, no obligation.",
+      // Facts, each traceable: pricing shape is PRODUCT.md's "never priced by the
+      // head" and solutions.ts's "Quoted after the demo"; migration and training
+      // are in the FAQ and in the delivery shape; "weeks" is the FAQ's own figure
+      // for a custom system. Do not add a fourth that is merely encouraging.
+      reassurance: [
+        "Quoted after the demo, never per unit",
+        "We migrate your records and train your staff",
+        "Live in weeks, not quarters",
+      ],
     },
   },
 };
 
 /**
- * No page, no clients, no claim — the blurb is a symptom, not a track record.
+ * No page, no clients, no claim. The blurb is a symptom, not a track record.
  * Give it a `href` and a `page` the day one exists and the menu picks it up.
  */
 export const grocery: PlannedIndustry = {
@@ -245,17 +304,18 @@ export const grocery: PlannedIndustry = {
 export const industries: readonly Industry[] = [realEstate, grocery];
 
 /** The product a given industry leads with. Read from the solution's own
- *  content so status and mark stay true to one source — `logoGround` included,
+ *  content so status and mark stay true to one source, `logoGround` included,
  *  because the mark was redrawn on transparency and the tile that renders it has
  *  to know that. */
 export const industrySolution = {
   name: leaseting.name,
   logo: leaseting.logo,
+  // NOTE: no `description` here any more. The industry page's product card
+  // writes its own. See the comment on `page.build.product` for why.
   // Widened on purpose. Today this seam only ever resolves to Leaseting, whose
   // mark is transparent, so `as const` would narrow this to the literal
   // "light" and make the branch that renders Keep Inv's baked-dark mark a type
   // error the day a second vertical ships.
   logoGround: leaseting.logoGround as LogoGround,
-  description: leaseting.description,
   href: `/solutions/${leaseting.slug}`,
 } as const;

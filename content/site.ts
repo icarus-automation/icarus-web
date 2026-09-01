@@ -4,7 +4,7 @@ export const site = {
   shortName: "Icarus",
   // Canonical origin. Everything SEO-facing derives from this: metadataBase,
   // canonicals, og:url, sitemap.xml and robots.txt. It must match the property
-  // verified in Google Search Console exactly, including the missing www —
+  // verified in Google Search Console exactly, including the missing www.
   // Vercel redirects www to the apex, and a canonical that points at a redirect
   // wastes crawl budget.
   url: "https://icarusautomation.tech",
@@ -45,7 +45,7 @@ export type NavItem = {
 
 // No "Home": the logotype is the home link, and the row has to fit a sixth
 // item plus the CTA at exactly 1024px, where the drawer breakpoint sits.
-// Industries follows Solutions — the product line is the thing we are known
+// Industries follows Solutions: the product line is the thing we are known
 // for, the vertical is how someone who does not know us self-identifies.
 export const nav: readonly NavItem[] = [
   { label: "Solutions", href: "/solutions" },
@@ -56,7 +56,7 @@ export const nav: readonly NavItem[] = [
 ];
 
 /**
- * Three, and the home grid renders all three — `lib/schema.ts` publishes this
+ * Three, and the home grid renders all three. `lib/schema.ts` publishes this
  * same list as the service catalog, so an entry that is not on the page must not
  * be in here. Business Digitization was folded into Web & System Integration
  * rather than dropped: migration and staff training are still work we do, and
@@ -97,50 +97,38 @@ export const services = [
 
 export const processSteps = [
   {
-    numeral: "I",
-    title: "Discover",
-    headline: "Find the updraft",
-    image: "/assets/illustrations/process-1-discover.png",
-    alt: "Daedalus fitting Icarus with hand-built wings, the blueprint drawn before the flight",
+    title: "Understand",
+    headline: "Show us what’s slowing you down",
     description:
-      "A free demo and consultation. We map the repetitive work, bottlenecks, and systems slowing you down.",
+      "Start with a free, no-obligation demo. We look at the repetitive tasks and disconnected tools taking up your team’s time.",
   },
   {
-    numeral: "II",
     title: "Build",
-    headline: "Forge the wings",
-    image: "/assets/illustrations/process-2-build.png",
-    alt: "Icarus poised at the cliff's edge, wings fully spread, in the moment before launch",
+    headline: "We build it around your business",
     description:
-      "We design and build your automation, system, or device, with your feedback in the loop at every step.",
+      "We design and build the automation, system, or device you need, with clear check-ins so you can review it before launch.",
   },
   {
-    numeral: "III",
     title: "Launch",
-    headline: "Take to the sky",
-    image: "/assets/illustrations/process-3-launch.png",
-    alt: "Icarus in open flight, wings caught full in the updraft",
+    headline: "We get it running with your team",
     description:
-      "We deploy, integrate hardware, migrate data, and train your team until everything runs on its own.",
+      "We set it up, connect your tools or hardware, move your data, and train your team so everyone knows how to use it.",
   },
   {
-    numeral: "IV",
     title: "Support",
-    headline: "Sustain the flight",
-    image: "/assets/illustrations/process-4-support.png",
-    alt: "Icarus climbing steadily skyward, wings holding a sustained ascent",
+    headline: "We’re here after launch",
     description:
-      "We stay with you: monitoring, changes, and new requests as your business grows.",
+      "Need a fix, change, or new feature? We keep an eye on the system and improve it as your business grows.",
   },
 ] as const;
 
-// Logos are pre-normalized and this list is generated — edit scripts/logos.json
+// Logos are pre-normalized and this list is generated. Edit scripts/logos.json
 // and run `npm run logos`, not the output. See scripts/normalize-logos.mjs.
 export { clients } from "./clients.generated";
 
 // Ordered the way the questions actually come up once someone has decided they
 // want this: when, how do I pay, what happens later, do you bring the kit, and
-// can we cope. No "how much does it cost" entry — a real number needs the scope
+// can we cope. No "how much does it cost" entry; a real number needs the scope
 // from the demo, and the tiered prices that do exist live on the Keep Inv page.
 export const faqs = [
   {
@@ -175,8 +163,8 @@ export const faqs = [
  * company-wide position, which was never a claim the whole business could carry
  * and would break outright the day a product priced recurring.
  *
- * The argument now targets what actually costs a growing business money —
- * per-seat, per-unit, per-property pricing — which is true of every product here
+ * The argument now targets what actually costs a growing business money:
+ * per-seat, per-unit, per-property pricing. That is true of every product here
  * regardless of how any one of them ends up priced. Keep Inv's one payment is
  * cited as the worked example, not as the promise: it is a published, durable
  * Keep Inv fact, and it stays one that only Keep Inv surfaces have to keep.

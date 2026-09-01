@@ -45,13 +45,21 @@ export function IndustryIntelligence({
         <div className="grid items-start gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
             <Reveal>
-              <h2 className="font-display text-3xl leading-tight text-balance sm:text-4xl md:text-[2.75rem]">
+              {/* Blueprint, not gilt: the hero's laurel kicker is this page's one
+                  gilt element (The Gilt Discipline Rule). Same treatment the Kit
+                  band on /solutions/leaseting uses for the same sentence. */}
+              <p className="text-xs font-semibold tracking-[0.25em] text-blueprint uppercase">
+                {intelligence.eyebrow}
+              </p>
+              <h2 className="mt-4 font-display text-3xl leading-tight text-balance sm:text-4xl md:text-[2.75rem]">
                 {intelligence.title}{" "}
                 <span className="text-blueprint">{intelligence.accent}</span>
               </h2>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-white/70">
-                {intelligence.subtitle}
-              </p>
+              {intelligence.subtitle && (
+                <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-white/70">
+                  {intelligence.subtitle}
+                </p>
+              )}
             </Reveal>
 
             {/* A ruled list, not cards. Cards mean "capability we sell"

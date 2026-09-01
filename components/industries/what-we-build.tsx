@@ -66,7 +66,7 @@ export function IndustryWhatWeBuild({
                 {industrySolution.name}
               </h3>
               <p className="mt-3 text-base leading-relaxed text-pretty text-ink-mid">
-                {industrySolution.description}
+                {build.product.description}
               </p>
               {/* No status row. Leaseting carries no maturity label anywhere on
                   the site (see content/leaseting.ts). The footer keeps the exact

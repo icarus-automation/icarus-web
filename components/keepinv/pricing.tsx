@@ -114,9 +114,13 @@ export function KeepInvPricing() {
   return (
     <section id="pricing" className="py-20 sm:py-28">
       <Container>
+        {/* Both hardware paths stay named in the subtitle. This is the sentence
+            that stops a reader assuming RFID is in the ₱4,499 box, which is the
+            one misreading on this page that costs money to correct after
+            payment. Shorten it further only if both words survive. */}
         <SectionHeading
           title="One payment. Yours for life."
-          subtitle="Every package includes the full software license. What changes is the hardware: barcode scanning at the counter, or RFID for sweeping a whole room in seconds."
+          subtitle="Every package includes the full license. What changes is the hardware: barcode at the counter, or RFID to sweep a whole room."
         />
         {/* Two across from md, four only at xl. Four columns inside a 1152px
             container is 273px a card, which is enough for these lists and not a

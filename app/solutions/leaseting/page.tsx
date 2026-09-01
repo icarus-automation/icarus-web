@@ -17,7 +17,7 @@ import { pageOpenGraph } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Leaseting: Real-Estate Operations System",
   description:
-    "One system for Philippine property teams: units, tenants, leases, billing and collections, unified and fitted to how you run. Book a free demo.",
+    "Units, tenants, leases, billing and collections in one system for Philippine property teams. The month-end run in one pass. Book a free demo.",
   alternates: { canonical: "/solutions/leaseting" },
   openGraph: pageOpenGraph({
     title: "Property run on spreadsheets?",
@@ -55,6 +55,9 @@ export default function LeasetingPage() {
           backgrounds puts two raised bands against each other. */}
       <LeasetingShowcase />
 
+      {/* No subtitle. "The whole property operation, unified" was the eyebrow
+          and the heading said a third time, and the hero had already made the
+          same claim two bands earlier. */}
       <SolutionModuleGrid
         eyebrow="One system"
         title={
@@ -62,7 +65,6 @@ export default function LeasetingPage() {
             Everything under <span className="text-blueprint-deep">one roof</span>
           </>
         }
-        subtitle="The whole property operation, unified. No more spreadsheets and scattered apps."
         items={leasetingModules}
       />
 
@@ -73,10 +75,10 @@ export default function LeasetingPage() {
           white card on folio inverts the system's figure/ground. */}
       <section className="border-y border-ruling py-20 sm:py-24">
         <Container>
-          <SectionHeading
-            title="Fitted to your operation"
-            subtitle="Leaseting is built around how you run, not forced into a template."
-          />
+          {/* No subtitle: "built around how you run, not forced into a template"
+              is "Fitted to your operation" with more words, and the three points
+              underneath are the actual evidence for it. */}
+          <SectionHeading title="Fitted to your operation" />
           <Stagger as="ul" className="mt-12 grid gap-4 sm:grid-cols-3">
             {leasetingPoints.map((point) => (
               <StaggerItem
@@ -94,9 +96,22 @@ export default function LeasetingPage() {
         </Container>
       </section>
 
+      {/* Deliberately not the same ask as /industries/real-estate ("Bring us one
+          building") — a visitor can reach both pages in one session, and the same
+          sentence twice reads as a template rather than as an invitation. */}
       <CtaBand
-        title="See Leaseting for your properties"
-        subtitle="Book a free demo and we'll map it to your portfolio, tenants, and day-to-day operations."
+        title="Put your own building in it"
+        subtitle="Thirty minutes. We map your units, tenants and leases into it while you watch."
+        /* `reassurance` is deliberately NOT the migration/training line used on
+           /industries/real-estate: the "Fitted to your operation" band directly
+           above already makes that promise, and repeating it two inches lower is
+           the padding this rewrite was removing. The bug promise is the
+           objection this page leaves unanswered instead. */
+        reassurance={[
+          "Quoted after the demo, never per unit",
+          "Bugs fixed free, no limit on revisions",
+          "Live in weeks, not quarters",
+        ]}
       />
     </>
   );

@@ -22,7 +22,7 @@ export function KeepInvVideo() {
       <Container className="max-w-4xl">
         <SectionHeading
           title="See it before you decide"
-          subtitle="No sign-up and no sales call to get this far. Press play."
+          subtitle="No sign-up, no sales call. Press play."
         />
         <Reveal delay={0.1}>
           <div className="mt-10 overflow-hidden rounded-sm border border-ruling">

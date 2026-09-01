@@ -175,7 +175,7 @@ export function LeasetingKit() {
 
         <Reveal delay={0.1}>
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-pretty text-white/45 italic">
-            “{kit.caution}” — the line the app itself puts above every answer.
+            “{kit.caution}” The line the app itself puts above every answer.
           </p>
         </Reveal>
       </Container>

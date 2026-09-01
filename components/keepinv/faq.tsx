@@ -23,32 +23,36 @@ export const keepinvFaqs = [
   {
     question: "Is it really one payment?",
     answer:
-      "Yes. You pay once, the software is yours, and updates keep coming. There is no monthly fee, no per-branch fee, and nothing that expires on you later.",
+      "Yes. You pay once, the software is yours, and updates keep coming. No monthly fee, no per-branch fee, nothing that expires.",
   },
   {
     question: "Do you set it up for us?",
     answer:
-      "Yes. We install the hardware on site, move your existing records over, and train your staff until they can run the counter without us.",
+      "Yes. We install the hardware on site, move your records over, and train your staff until they can run the counter without us.",
   },
   {
     question: "We’re not technical. Is that a problem?",
     answer:
-      "Not at all, and most of the businesses we work with are not either. You tell us how your shop actually works. The technical side is our job.",
+      "Most of the businesses we work with aren’t either. You tell us how your shop works; the technical side is our job.",
   },
   {
+    // Still the longest answer here, and it stays that way. It is the only one
+    // that talks a reader OUT of the expensive package, which is the whole
+    // reason it is credible — trimming it to match the others would take the
+    // "only if you audit regularly" qualifier with it.
     question: "Do we need RFID, or is barcode enough?",
     answer:
-      "For most shops, barcode is enough: you scan one item at a time at the counter, and that is what the Counter bundles are built for. RFID is for counting a whole room at once, so it pays for itself when you audit hundreds or thousands of items regularly, not when you sell a few dozen a day. Ask us on the demo and we will tell you honestly which one your shop needs.",
+      "For most shops barcode is enough: one item at a time at the counter, which is what the Counter bundles are for. RFID counts a whole room at once, so it pays off only if you audit hundreds of items regularly. Ask on the demo and we’ll say which one you need.",
   },
   {
     question: "What if we need something Keep Inv doesn’t do yet?",
     answer:
-      "Tell us. We build custom features on top of Keep Inv and quote them before any work starts, so you see the number first and nothing arrives as a surprise.",
+      "Tell us. We build custom features on top of Keep Inv and quote them before any work starts.",
   },
   {
     question: "Can we start with the software and add hardware later?",
     answer:
-      "Yes. Take the license now, run it on a device you already own, and message us when you’re ready for the printers. Nothing has to be bought at once.",
+      "Yes. Take the license now, run it on a device you already own, and message us when you’re ready for the printers.",
   },
 ] as const;
 
@@ -61,7 +65,7 @@ export function KeepInvFaq() {
       <Container className="max-w-4xl">
         <SectionHeading
           title="Before you message us"
-          subtitle="The questions that come up first, answered here so you don’t have to ask."
+          subtitle="The ones that come up first, answered here."
         />
         <div className="mt-10">
           <FaqAccordion items={keepinvFaqs} />

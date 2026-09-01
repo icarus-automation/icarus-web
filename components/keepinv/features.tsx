@@ -4,7 +4,7 @@ import {
   Boxes,
   Printer,
   ShieldCheck,
-  Wallet,
+  Store,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -16,12 +16,24 @@ import { Stagger, StaggerItem } from "@/components/motion/reveal";
  * and reads as filler next to a real number. This grid is the answer to that
  * question, which is why it sits above the price rather than below it.
  */
+/**
+ * Six things the software does. The sixth used to be "Enterprise power,
+ * small-business price" — a pitch, not a feature, and one that repeated the
+ * price the hero states, the assurance under the hero buttons, and the pricing
+ * band's own heading. A reader met "₱1,499, one payment" four times before
+ * reaching the cards that sell it.
+ *
+ * Multi-branch replaced it because it is real (Irene Caleda runs two branches on
+ * one license) and it is the one capability on this list nothing else on the
+ * page mentions. The claim is scoped exactly the way the FAQ scopes it: no
+ * per-branch fee on the LICENSE. Each branch still needs its own hardware.
+ */
 const features = [
   {
     icon: Radio,
     title: "RFID audits in seconds",
     description:
-      "Sweep a room with a handheld RFID reader and audit thousands of assets in seconds. Anything missing shows up immediately.",
+      "Sweep a room with a handheld reader. Thousands of assets in seconds, and anything missing shows up.",
   },
   {
     icon: Monitor,
@@ -33,25 +45,25 @@ const features = [
     icon: Boxes,
     title: "Full inventory tracking",
     description:
-      "Know what you have, where it is, and what’s being sold. Assets and stock in one place.",
+      "Know what you have, where it is, and what’s selling. Assets and stock in one place.",
   },
   {
     icon: Printer,
     title: "Printer and scanner integrated",
     description:
-      "Label printers, receipt printers, and barcode scanners work out of the box. No fiddly setup.",
+      "Label printers, receipt printers and barcode scanners work out of the box.",
   },
   {
     icon: ShieldCheck,
     title: "Anti-theft by design",
     description:
-      "Every movement is accounted for. Discrepancies surface instantly, protecting you from internal loss.",
+      "Every movement is accounted for. Discrepancies surface the moment they appear.",
   },
   {
-    icon: Wallet,
-    title: "Enterprise power, small-business price",
+    icon: Store,
+    title: "Every branch on one license",
     description:
-      "The capability big retailers pay for monthly, for ₱1,499 once. One payment, no subscription.",
+      "Run a second or third shop on the same software. No per-branch fee.",
   },
 ] as const;
 
@@ -61,7 +73,7 @@ export function KeepInvFeatures() {
       <Container>
         <SectionHeading
           title="Everything a growing store needs"
-          subtitle="Every feature below is in the software. There is no locked tier and nothing to upgrade to."
+          subtitle="All of it is in the software. No locked tier, nothing to upgrade to."
         />
         <Stagger as="ul" className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (

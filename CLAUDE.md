@@ -6,6 +6,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - **Do NOT use or install `gsap`** (or its plugins: ScrollTrigger, MotionPathPlugin, etc.). It will never be added to this project. The former `IcarusFlight` component that depended on it has been removed. For any animation, use the already-installed `motion` package (Framer Motion, imported from `motion/react`) plus CSS. Note: `components/greek/icarus-glyph.tsx` is now unused — reuse or delete as needed.
 
+## Copy rules
+
+**No em dashes.** Not in a headline, a subhead, a button, body copy, metadata, an OG
+`sub`, or a code comment. The owner has asked for this explicitly and it is not a
+style preference to be re-litigated: a dash gets a period, a comma, a colon, or a
+rewrite. En dashes are out on the same terms. Copy already in `content/` predates the
+rule and has not been swept, so do not treat an existing dash as licence for a new one.
+
 ## Typography
 
 Locked decision: **Marcellus** (display) + **Inter** (body) + **Geist Mono** (prices and

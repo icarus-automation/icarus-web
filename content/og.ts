@@ -13,22 +13,24 @@ import type { OgCard } from "@/lib/og";
  *     letting a line collide with the emblem.
  *   - The second line carries the blueprint accent, so put the payoff there.
  *   - The display face has no peso glyph. Prices belong in `sub`, set in Inter.
- *   - `sub` earns the click the headline won — concrete, under ~110 characters.
+ *   - `sub` earns the click the headline won. Concrete, under ~110 characters.
  */
 export const ogCards = {
   home: {
     kicker: "Automation · Custom Systems · IoT",
     lines: ["Automation that works", { text: "as hard as you do.", accent: true }],
-    // The turn: matching the owner's effort is the warm half of the promise,
-    // never clocking out is the half they can't do themselves.
-    sub: "And it never clocks out. Enterprise-grade automation, systems and IoT, without the enterprise price.",
+    // Matches the hero's own subhead, so the sentence that earned the click is
+    // the sentence waiting on the page. Going digital is what every other shop
+    // in this market sells, and most of it has been bought once already; doing
+    // the work is the turn.
+    sub: "Most systems just move your work onto a screen. Ours do the work, at a price a Philippine business can pay.",
   },
 
   // Matches the page's own h1, so a click from Facebook lands on the line it
   // was promised.
   solutions: {
     kicker: "Solutions",
-    lines: ["Systems that run", { text: "real businesses.", accent: true }],
+    lines: ["Systems that are", { text: "already running.", accent: true }],
     sub: "Keep Inv for inventory and POS, Leaseting for property operations, custom builds for everything else.",
     cta: "See our solutions",
   },
@@ -39,7 +41,7 @@ export const ogCards = {
   leaseting: {
     kicker: "Leaseting · Real-Estate Operations",
     lines: ["Property run on", { text: "spreadsheets?", accent: true }],
-    sub: "Units, tenants, leases, billing and collections in one system, scoped to your portfolio. Book a free demo.",
+    sub: "Units, tenants, leases and collections in one system. The month-end run in one pass, not a week.",
   },
 
   keepinv: {
@@ -52,14 +54,19 @@ export const ogCards = {
   // The vertical card, not the product card: it has to land for a property
   // manager who has never heard of Leaseting. The pain goes in the headline,
   // the scope in the sub.
+  //
+  // The headline stays a question on purpose. The page's h1 is now "Every unit,
+  // tenant and payment in one system", so the card asks and the landing page
+  // answers. That is the message match you want from a feed click, not a
+  // mismatch. Do not "fix" it by restating the h1 here.
   realEstate: {
     kicker: "Real Estate · Philippines",
     lines: ["A spreadsheet", { text: "per building?", accent: true }],
-    sub: "Units, tenants, leases, billing and collections in one system, built around your portfolio.",
+    sub: "Units, tenants, leases and collections in one system. Month-end billing in one pass, not a week.",
     cta: "See what we build",
   },
 
-  // The enemy is pricing that scales with the business, not recurring billing —
+  // The enemy is pricing that scales with the business, not recurring billing,
   // so the headline has to be about growing, not about paying.
   philosophy: {
     kicker: "Never priced by the head",

@@ -1,15 +1,15 @@
 // Hub-page data for /solutions. One even grid, sized for three columns: every
 // solution gets the identical card, with no featured cell and no primary /
 // secondary split. Adding a solution is one object in `solutions` and nothing
-// else — the grid centres whatever is in the list, so two entries and six both
+// else. The grid centres whatever is in the list, so two entries and six both
 // read as deliberate.
 //
 // Only things we have actually built belong on this list. `status` is optional
-// and means one thing: "Live" — there is a public way to buy this today. Keep
+// and means one thing. "Live": there is a public way to buy this today. Keep
 // Inv has one; Leaseting does not, and rather than invent a maturity label for
 // it the field is simply left off. A card with no status is not missing data,
 // it is a card whose pricing line is the only availability fact worth stating.
-// Leaseting also carries no figure in `pricing` — every deployment is scoped
+// Leaseting also carries no figure in `pricing`. Every deployment is scoped
 // to the client, so the number comes out of the demo, never off this page.
 
 /**
@@ -20,11 +20,21 @@
 export const solutionsHeader = {
   /** Laurel kicker. Uppercased by CSS; the page's one gilt element. */
   kicker: "Solutions",
-  /** Rendered as one h1; `accent` is the tail phrase carrying the blueprint. */
-  title: "Systems that run",
-  accent: "real businesses",
-  subtitle:
-    "Software we build for Philippine businesses that got tired of doing things by hand. Have a look and see if one of them sounds like yours.",
+  /**
+   * Rendered as one h1; `accent` is the tail phrase carrying the blueprint.
+   *
+   * "already running" is doing the work "real businesses" used to pretend to do.
+   * The old line's differentiator was the word "real", which is an intensifier
+   * rather than a claim; every vendor says real. Deployment is the claim, and
+   * it is one we can back: 8 builds live, 6 named clients in the strip on the
+   * home page.
+   */
+  title: "Software already running",
+  accent: "in Philippine businesses",
+  // The old second sentence was a stage direction, "have a look and see if one
+  // of them sounds like yours", which describes what a grid is for to a reader
+  // already looking at the grid.
+  subtitle: "For businesses that got tired of doing it by hand.",
 } as const;
 
 export type Solution = {
@@ -57,7 +67,7 @@ export const solutions: Solution[] = [
   {
     name: "Leaseting",
     blurb:
-      "For property teams whose real system is still a spreadsheet. Units, tenants, leases, and the month-end billing run, all in one place.",
+      "For property teams still running on spreadsheets. Units, tenants, leases and the month-end billing run, in one place.",
     // No `status`: see the note above the type.
     pricing: "Quoted after the demo",
     href: "/solutions/leaseting",
@@ -67,7 +77,7 @@ export const solutions: Solution[] = [
   {
     name: "Keep Inv",
     blurb:
-      "For shops that never quite know what’s on the shelf. Inventory, a POS your staff can pick up in an afternoon, and RFID audits that count a room in seconds.",
+      "For shops that never quite know what’s on the shelf. Inventory, a POS staff learn in an afternoon, RFID audits in seconds.",
     status: "Live",
     pricing: "From ₱1,499, one payment",
     href: "/solutions/keepinv",
@@ -78,7 +88,7 @@ export const solutions: Solution[] = [
 
 /**
  * For the visitor whose problem is not on the list. One quiet line under the
- * grid, deliberately not a section of its own — the custom work is most of what
+ * grid, deliberately not a section of its own. The custom work is most of what
  * we do, but this page is here to be browsed, not pitched at.
  */
 export const solutionsFallback = {
