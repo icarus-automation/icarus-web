@@ -263,118 +263,79 @@ export const leasetingShots = {
 } as const;
 
 /**
- * The Kit band. Expanded 2026-08-24 with two more shipped capabilities: a
- * delinquency and churn risk score on the tenant profile, and a natural-language
- * filter bar in search. Those two are what move the argument from "it reads your
- * records" to "it tells you what happens next", which is the whole point of the
- * eyebrow, so the heading now leads with the risk score rather than with reading.
+ * The Kit band: the page's one ink band before the CTA, and the section that
+ * makes the "digital to intelligent" turn. Reworked 2026-09-08 to be understood
+ * early and cost little scroll.
  *
- * NOTE: neither new capability has a screenshot yet. The claims are fine (they
- * are shipped), but this band's credibility comes from showing things, so a
- * capture of the risk score in the tenant profile and one of the filter bar
- * mid-query are the two assets worth the most here. Slot them in as a captioned
- * pair under `abilities` when they arrive.
+ * The hierarchy is deliberate. `eyebrow` is no longer a kicker: it is promoted
+ * to the display-size hook, the first line a reader takes in. `title`/`accent`
+ * are the supporting headline beneath it, and `body` is the lead. The old build
+ * ran the other way (tiny eyebrow, headline, then four cards and three images),
+ * which buried the claim.
  *
- * Originally rewritten 2026-08-23 after the assistant shipped two things it
- * could not do before.
+ * Three proofs, in the order a sceptic asks for them: what Kit raises unprompted,
+ * what it answers when asked, and what it hands over at the end. Held to three
+ * and kept short on purpose. A fourth about the delinquency/churn score is true
+ * and shipped, but it was cut to keep the band lean; if it comes back it goes
+ * last, not first.
  *
- * The previous copy said in as many words that Kit "cannot yet answer questions
- * against your records". That is now false: the Ask Kit screen says the opposite
- * in its own header, and `/document` returns real XLSX and PDF files. Confirmed
- * with the product owner before this was written. Do not soften it back on the
- * assumption that the old comment was still true.
+ * `hero` is one composite standing in for what used to be an Ask Kit screenshot
+ * plus two document plates. It is an explainer graphic, not a raw screen, which
+ * is why it can sit here without arguing against the "Real screens, not a
+ * mockup" carousel above.
  *
- * What is still off-limits: anything about the month-end billing run as a
- * screen (being rebuilt, no capture), and any claim that the ID-reading step is
- * available today. `next` carries a "Coming next" marker and must keep one:
- * without it the sentence reads as a shipped feature, which it is not.
+ * No "Coming next" line any more. The page presents a finished product, so an
+ * unreleased capability (the ID-reading step) is simply not mentioned rather
+ * than mentioned-and-marked. That keeps the honesty rule satisfied by omission.
  *
- * `caution` is the app's own hedge, quoted rather than paraphrased. It belongs
- * on the page for the same reason it belongs in the product: an assistant that
- * tells you to check its figures is more credible than one that does not, and
- * the reader is a property owner who has been burned by a spreadsheet before.
+ * `caution` is the app's own hedge, quoted rather than paraphrased, and it sits
+ * under the image. It belongs on the page for the same reason it belongs in the
+ * product: an assistant that tells you to check its figures is more credible
+ * than one that does not, and the reader is a property owner who has been burned
+ * by a spreadsheet before.
  */
 export const leasetingKit = {
   eyebrow: "From digital to intelligent enterprise systems",
   title: "A filing cabinet cannot tell you",
   accent: "who is about to fall behind.",
-  // Makes the turn and stops. It used to make the turn and then list all four
-  // abilities, which are the four cards immediately beneath it, so the band
-  // opened by spoiling itself in 56 words.
-  body: "Most property software hands back what someone remembered to type in. Kit works the other way round.",
-  caution:
-    "Kit reads your own records to answer. Check figures before you act on them.",
+  body: "Most property software only shows what someone typed in. Kit works from your live records: it flags what needs you, answers in plain language, and builds the file when you ask.",
+  caution: "Kit reads your own records. Check figures before you act.",
   abilities: [
     {
-      title: "It notices first",
+      title: "Notices first",
       description:
-        "Overdue rent, a lease sixty days out, a unit sitting empty. Raised nightly, before anyone thinks to check.",
+        "Overdue rent, a lease about to end, an empty unit. Raised before anyone opens a report.",
     },
     {
-      title: "It answers in plain language",
+      title: "Answers from your books",
       description:
-        "Ask who is behind this month and it reads your records, not a help article. Same for search: type what you mean.",
+        "Ask who’s behind this month. It reads the data, not a help article.",
     },
     {
-      title: "It sees trouble coming",
+      title: "Builds the file",
       description:
-        "A delinquency and churn score on every tenant profile, off their own payment history. You call before the demand letter.",
-    },
-    {
-      title: "It builds the file",
-      description:
-        "Type /document and a real file comes back: a spreadsheet of everyone carrying a balance, or a notice on your letterhead.",
+        "/document returns a real spreadsheet or a notice on your letterhead. Refine it before it goes out.",
     },
   ],
-  next: {
-    status: "Coming next",
-    text: "Point Kit at a photo of a tenant’s ID and the record fills itself in.",
-  },
   art: {
     src: "/assets/products/leaseting/kit-full.png",
     w: 1536,
     h: 2048,
     alt: "Kit, a key-shaped character wearing a tie.",
   },
-  shot: {
-    src: "/assets/products/leaseting/screen-ask-kit.png",
-    w: 1919,
-    h: 957,
-    alt: "The Ask Kit screen: a request for a list of unpaid tenants returns a downloadable spreadsheet, and a follow-up request returns a PDF notice addressed to one tenant.",
-    caption: "Two requests, two files. Refine either before it goes out.",
-  },
   /**
-   * Screenshots of what `/document` actually returns. Shown at document
-   * proportions rather than blown up to be read. The claim they carry is that a
-   * finished, letterheaded file exists at the end of a sentence, and the caption
-   * says what is in it.
-   *
-   * `crop` means "this plate has trailing whitespace, clip it". The notice is a
-   * full A4 page whose printed content stops just past halfway; the spreadsheet
-   * runs to its own last row, the prepared-by line, and must never set it.
+   * One composite in place of the old screenshot-plus-two-document-plates. It is
+   * an explainer graphic (speech bubbles, numbered beats, a document being
+   * generated), obviously not a raw screen. 3840x2160, so `quality={90}` and its
+   * real w/h both matter: Next reserves the box from the dimensions and
+   * re-encodes UI text badly at the default 75.
    */
-  artifacts: [
-    {
-      kind: "PDF",
-      src: "/assets/products/leaseting/doc-notice-pdf.png",
-      w: 589,
-      h: 834,
-      crop: true,
-      alt: "A generated Notice of Unpaid Balance: letterhead, tenant, unit, due date and balance, a short request for payment, and a prepared-by and received-by signature block.",
-      caption:
-        "On your letterhead, with the signature block a tenant actually has to sign.",
-    },
-    {
-      kind: "XLSX",
-      src: "/assets/products/leaseting/doc-unpaid-list-xlsx.png",
-      w: 1351,
-      h: 459,
-      crop: false,
-      alt: "A generated spreadsheet of tenants with outstanding balances: unit, contact number, balance, property, lease dates, rent and email, with a total row.",
-      caption:
-        "Every tenant carrying a balance, with contact numbers and a total.",
-    },
-  ],
+  hero: {
+    src: "/assets/products/leaseting/kit-hero.png",
+    w: 3840,
+    h: 2160,
+    alt: "Kit at work: answering a plain-language question about who has an unpaid balance, filtering tenants by a typed request for balances over ₱3,500, and generating a spreadsheet and a letterheaded notice on request.",
+  },
 } as const;
 
 /**
