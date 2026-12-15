@@ -77,7 +77,7 @@ export function IndustryWhatWeBuild({
                   {/* blueprint-pressed, not deep: deep measures 4.42:1 on
                       folio-raised and fails AA at this size. Do not "restore" it. */}
                   <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-blueprint-pressed">
-                    Explore {industrySolution.name}
+                    See {industrySolution.name}
                     <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
                 </div>

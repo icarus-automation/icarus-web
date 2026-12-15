@@ -96,7 +96,7 @@ export const leasetingModules: Module[] = [
     icon: Building2,
     title: "Properties & units",
     description:
-      "Your actual floor plan, every unit shaded by status. Occupied, vacant and overdue read at a glance.",
+      "Your floor plan, every unit shaded by status. Occupied, vacant, and overdue read at a glance.",
   },
   {
     icon: Users,
@@ -108,7 +108,7 @@ export const leasetingModules: Module[] = [
     icon: FileSignature,
     title: "Leases",
     description:
-      "Terms, due dates and renewals tracked from the dates themselves, not a reminder someone set.",
+      "Terms, due dates, and renewals tracked from the dates on the lease.",
   },
   {
     icon: Sparkles,
@@ -129,8 +129,8 @@ export const leasetingModules: Module[] = [
  * reconstruction sitting above that line would make it false.
  *
  * `pointed` is the one row Kit is pointing at, and it is the only place colour
- * appears in the panel. Cerulean marks what is being pointed at (DESIGN.md,
- * Colour is state), which is why there is no red here even though the app
+ * appears in the panel. Cerulean marks what is being pointed at, because colour
+ * is state, which is why there is no red here even though the app
  * itself uses one. The palette has no danger hue and this is not the page to
  * invent one.
  *
@@ -222,7 +222,7 @@ export const leasetingShots = {
     {
       numeral: "I",
       tab: "Morning view",
-      title: "You land, and it has already checked",
+      title: "The check is done before you open it",
       note: "Kit swept the portfolio overnight. What needs a decision is waiting at the top.",
       src: "/assets/products/leaseting/screen-dashboard.png",
       w: 1917,
@@ -232,7 +232,7 @@ export const leasetingShots = {
     {
       numeral: "II",
       tab: "Floor plan",
-      title: "See the building, not a spreadsheet row",
+      title: "See the building as a floor plan",
       note: "Every unit shaded by status. Click one and its lease, tenant and unpaid bills open beside it.",
       src: "/assets/products/leaseting/screen-floor-plan.png",
       w: 1918,
@@ -242,7 +242,7 @@ export const leasetingShots = {
     {
       numeral: "III",
       tab: "Tenant ledger",
-      title: "Every peso, dated, and never argued about again",
+      title: "Every peso, dated, in one ledger",
       note: "One tenant, their whole billing history, and what is still owed. The ledger that replaces the Viber thread.",
       src: "/assets/products/leaseting/screen-tenant-profile.png",
       w: 1918,
@@ -253,7 +253,7 @@ export const leasetingShots = {
       numeral: "IV",
       tab: "Move-in",
       title: "A move-in that already knows the rules here",
-      note: "Eight steps to turnover, with advance and deposit counted in months. The way it is actually done here.",
+      note: "Eight steps to turnover, with advance and deposit counted in months. The way it is done here.",
       src: "/assets/products/leaseting/screen-tenant-onboarding.png",
       w: 1916,
       h: 952,
@@ -295,10 +295,10 @@ export const leasetingShots = {
  * by a spreadsheet before.
  */
 export const leasetingKit = {
-  eyebrow: "From digital to intelligent enterprise systems",
-  title: "A filing cabinet cannot tell you",
+  eyebrow: "Kit acts on your records",
+  title: "A spreadsheet cannot tell you",
   accent: "who is about to fall behind.",
-  body: "Most property software only shows what someone typed in. Kit works from your live records: it flags what needs you, answers in plain language, and builds the file when you ask.",
+  body: "Most property software only shows what someone typed in. Kit works from your live records. It flags what needs you, answers in plain language, and builds the file when you ask.",
   caution: "Kit reads your own records. Check figures before you act.",
   abilities: [
     {
@@ -345,7 +345,7 @@ export const leasetingKit = {
  * immediately this was not built for somewhere else and localised after.
  */
 export const leasetingPoints = [
-  "Advance and deposit in months, SOA and GCash, the way it is actually done here",
-  "Shaped to your portfolio, not a template you have to bend around",
+  "Advance and deposit in months, SOA and GCash, the way it is done here",
+  "Shaped to your portfolio, including the process you already run",
   "We migrate your spreadsheets and train your staff on the result",
 ] as const;

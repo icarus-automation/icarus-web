@@ -13,7 +13,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
  * Hierarchy, reworked 2026-09-08 so the claim lands before any scrolling: the
  * former eyebrow is now the display-size hook (`kit.eyebrow`), the "filing
  * cabinet" line is the supporting headline beneath it, and the lead follows.
- * The hook is not gilt and does not need to be — DESIGN.md's one-gilt-eyebrow
+ * The hook is not gilt and does not need to be. The one-gilt-eyebrow
  * budget is untouched because this is a heading, not a kicker.
  *
  * Three proofs, in the order a sceptic asks for them: what it does unprompted,
@@ -106,7 +106,7 @@ export function LeasetingKit() {
 
         <Reveal delay={0.1}>
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-pretty text-white/45 italic">
-            “{kit.caution}” The line the app itself puts above every answer.
+            &quot;{kit.caution}&quot; The line the app puts above every answer.
           </p>
         </Reveal>
       </Container>

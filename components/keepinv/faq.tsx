@@ -42,7 +42,7 @@ export const keepinvFaqs = [
     // "only if you audit regularly" qualifier with it.
     question: "Do we need RFID, or is barcode enough?",
     answer:
-      "For most shops barcode is enough: one item at a time at the counter, which is what the Counter bundles are for. RFID counts a whole room at once, so it pays off only if you audit hundreds of items regularly. Ask on the demo and we’ll say which one you need.",
+      "For most shops, barcode is enough. You scan one item at a time at the counter, which is what the Counter bundles are for. RFID counts a whole room at once, so it pays off only if you audit hundreds of items regularly. Ask on the demo and we’ll say which one you need.",
   },
   {
     question: "What if we need something Keep Inv doesn’t do yet?",

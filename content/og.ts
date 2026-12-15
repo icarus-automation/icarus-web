@@ -23,7 +23,7 @@ export const ogCards = {
     // the sentence waiting on the page. Going digital is what every other shop
     // in this market sells, and most of it has been bought once already; doing
     // the work is the turn.
-    sub: "Most systems just move your work onto a screen. Ours do the work, at a price a Philippine business can pay.",
+    sub: "Most systems move your work onto a screen. Ours do the work, at a price a Philippine business can pay.",
   },
 
   // Matches the page's own h1, so a click from Facebook lands on the line it
@@ -77,7 +77,7 @@ export const ogCards = {
 
   faq: {
     kicker: "Frequently asked",
-    lines: ["Straight answers,", { text: "no vague “soon.”", accent: true }],
+    lines: ["Straight answers,", { text: "no vague \"soon.\"", accent: true }],
     sub: "Timelines, payment terms, hardware, and what happens the day you need something changed.",
     cta: "Read the FAQ",
   },
@@ -91,8 +91,8 @@ export const ogCards = {
 
   successStories: {
     kicker: "Success stories",
-    lines: ["Businesses", { text: "already in flight.", accent: true }],
-    sub: "We're documenting what our clients built with us. The first stories land here soon.",
+    lines: ["What we built", { text: "with clients.", accent: true }],
+    sub: "We are writing these up now. The first stories will be here soon.",
     cta: "Book a Free Demo",
   },
 } as const satisfies Record<string, OgCard>;

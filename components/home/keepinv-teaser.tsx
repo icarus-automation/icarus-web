@@ -10,7 +10,7 @@ const highlights = [
     icon: Radio,
     title: "RFID audits in seconds",
     description:
-      "Scan thousands of assets in one sweep and spot anything missing instantly.",
+      "Scan thousands of assets in one sweep. Anything missing shows up.",
   },
   {
     icon: Wallet,
@@ -20,9 +20,9 @@ const highlights = [
   },
   {
     icon: ShieldCheck,
-    title: "Anti-theft by design",
+    title: "Missing stock shows up",
     description:
-      "Every item accounted for, protecting your business from internal loss.",
+      "Every movement is recorded, so missing stock and staff theft show up.",
   },
 ];
 
@@ -47,13 +47,11 @@ export function KeepInvTeaser() {
             <Reveal>
               <Badge>Featured product</Badge>
               <h2 className="mt-4 font-display text-3xl leading-tight text-balance text-ink sm:text-4xl">
-                Keep Inv: the inventory &amp; POS big retailers run, at a
-                small-business price
+                Keep Inv. Inventory and POS, priced for a small shop.
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-ink-mid">
-                A modern inventory management system with integrated POS,
-                printers, barcode, and handheld RFID. Launched and running in
-                real businesses today.
+                Inventory, a point of sale, printers, barcode, and handheld
+                RFID. Running in shops today.
               </p>
             </Reveal>
             <ul className="mt-7 space-y-4">

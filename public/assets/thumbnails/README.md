@@ -63,6 +63,6 @@ For a hand-made ground, this is the prompt the plate is imitating. Generate the
 > edges, engineering drafting sheet.
 
 Two things that matter if you rewrite it: the centre has to stay empty, because
-the mark goes there, and the ground has to stay flat. `DESIGN.md` rejects grain
-and gradients on grounds outright, and a plate that carries its own lighting
+the mark goes there, and the ground has to stay flat. Grain
+and gradients on grounds are out, and a plate that carries its own lighting
 will not sit next to the flat cards around it.

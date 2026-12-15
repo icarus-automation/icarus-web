@@ -64,7 +64,7 @@ const markVariants: Variants = {
 
 type Tone = "line" | "quiet" | "accent";
 
-// The band's whole ink vocabulary. See DESIGN.md, Process Flight Plan.
+// The band's whole ink vocabulary: line, quiet, and accent.
 const toneClasses: Record<Tone, string> = {
   line: "text-white/70",
   quiet: "text-white/25",

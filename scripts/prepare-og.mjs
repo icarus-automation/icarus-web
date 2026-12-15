@@ -215,7 +215,7 @@ async function buildLockups() {
   const { width, height, channels } = art.info;
 
   for (const [name, [r, g, b]] of [
-    // Ink, not #000 — see the Neutral palette note in DESIGN.md. Pure black
+    // Ink, not #000. Pure black
     // beside ink-coloured nav links reads as a foreign asset dropped in.
     ["lockup-ink", [0x0a, 0x1b, 0x2e]],
     ["lockup-white", [0xff, 0xff, 0xff]],

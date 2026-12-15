@@ -74,7 +74,7 @@ export default function ContactPage() {
           <div>
             <Reveal>
               <p className="text-xs font-semibold tracking-[0.25em] text-ink-mid uppercase">
-                Prefer to reach out directly?
+                Or contact us directly
               </p>
             </Reveal>
             <Stagger as="ul" className="mt-6 space-y-5">

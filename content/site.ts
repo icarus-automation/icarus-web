@@ -12,7 +12,7 @@ export const site = {
   domain: "icarusautomation.tech",
   tagline: "Automation, custom systems & IoT for Philippine businesses",
   description:
-    "Icarus.Automation builds n8n automations, custom web systems, IoT solutions, and affordable POS & inventory software for small businesses, startups, and corporations across the Philippines.",
+    "Icarus.Automation builds n8n automations, custom web systems, IoT, and affordable POS and inventory software for Philippine businesses.",
   // The only literal. The footer, /contact and the Organization schema all read
   // this, and `lib/schema.ts` asserts it, so it has to stay visible on-page.
   email: "operations@icarusautomation.tech",
@@ -73,7 +73,7 @@ export const services = [
     title: "Workflow Automation",
     description:
       "n8n-powered automations that run your repeatable work: daily marketing posts with AI-generated content and images, lead routing, and reports.",
-    points: ["AI content pipelines", "Marketing on autopilot", "Zero missed tasks"],
+    points: ["AI-written posts", "Lead routing", "Reports on a schedule"],
   },
   {
     icon: "globe",
@@ -81,7 +81,7 @@ export const services = [
     plate: "services-plate-2.png",
     title: "Web & System Integration",
     description:
-      "Custom websites and internal systems built around how your business actually works, including moving what still lives on paper and in spreadsheets into them.",
+      "Custom websites and internal systems built around how your business works, including moving what still lives on paper and in spreadsheets into them.",
     points: ["Custom web apps", "Third-party integrations", "Migration and training"],
   },
   {
@@ -90,7 +90,7 @@ export const services = [
     plate: "services-plate-3.png",
     title: "IoT & Embedded",
     description:
-      "Hardware that talks to your software. Sensors, embedded devices, and the firmware and dashboards that make them useful.",
+      "Sensors and devices connected to your software, with the firmware and dashboards that show what they read.",
     points: ["Sensor networks", "Embedded firmware", "Live dashboards"],
   },
 ] as const;
@@ -106,7 +106,7 @@ export const processSteps = [
     title: "Build",
     headline: "We build it around your business",
     description:
-      "We design and build the automation, system, or device you need, with clear check-ins so you can review it before launch.",
+      "We design and build the automation, system, or device you need, with check-ins so you can review it before launch.",
   },
   {
     title: "Launch",
@@ -118,7 +118,7 @@ export const processSteps = [
     title: "Support",
     headline: "We’re here after launch",
     description:
-      "Need a fix, change, or new feature? We keep an eye on the system and improve it as your business grows.",
+      "Need a fix, a change, or a new feature? We watch the system and improve it as your business grows.",
   },
 ] as const;
 
@@ -134,17 +134,17 @@ export const faqs = [
   {
     question: "How soon can it go live?",
     answer:
-      "Simple automations are usually running in 3 to 7 days. Bigger custom systems take a few weeks, depending on how many parts have to talk to each other. We set the timeline with you on the first call and give you a real date, not a vague “soon.”",
+      "Simple automations are usually running in 3 to 7 days. Bigger custom systems take a few weeks, depending on how many parts have to connect. We set the timeline with you on the first call and give you a real date, not a vague \"soon.\"",
   },
   {
     question: "How does payment work?",
     answer:
-      "Usually 50% to start and 50% on delivery. You can pay through GCash, PayMaya, or bank transfer, whichever is easiest on your end. You get the full quote before any work begins, so nothing arrives as a surprise later.",
+      "Usually 50% to start and 50% on delivery. You can pay by GCash, PayMaya, or bank transfer. You get the full quote before any work begins.",
   },
   {
     question: "What if I need changes after launch?",
     answer:
-      "If it’s a bug, we fix it. No fee, no limit on revisions, that one is on us. For everything else we offer a maintenance agreement that covers updates, new feature requests, and keeping an eye on things as you grow. Without an agreement, a change request gets quoted on its own, starting at around ₱700 depending on how involved it is.",
+      "If it’s a bug, we fix it at no charge, with no limit on revisions. A maintenance agreement covers updates, new features, and checks on the system as you grow. Without an agreement, we quote each change on its own, starting at around ₱700 depending on the work.",
   },
   {
     question: "Do you supply the hardware too?",
@@ -176,7 +176,7 @@ export const philosophy = {
   kicker: "Never priced by the head",
   title: "Our Philosophy",
   lead: "You should never pay more for your software just because your business got bigger.",
-  body: "We used to put this as “never subscribe.” That was half right. Recurring is not the part of a software bill that hurts. Pricing that grows with you is.",
+  body: "We used to put this as \"never subscribe.\" That was half right. Recurring is not the part of a software bill that hurts. Pricing that grows with you is.",
   contrast:
     "Per seat, per unit, per property. Hire five people and the bill goes up. Take on another building and it goes up again. You end up charged for exactly the growth you bought the software to get. We don't price that way. Keep Inv is one payment and stays one payment, and where something genuinely has to be kept running we tell you what that costs up front. Never by the head.",
   legend: [

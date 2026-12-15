@@ -110,7 +110,7 @@ export default function LeasetingPage() {
         reassurance={[
           "Quoted after the demo, never per unit",
           "Bugs fixed free, no limit on revisions",
-          "Live in weeks, not quarters",
+          "Live in a few weeks",
         ]}
       />
     </>

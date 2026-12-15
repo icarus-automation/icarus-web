@@ -21,7 +21,7 @@ export function FaqHero() {
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-pretty text-ink-mid">
             The things business owners ask us first: how soon it goes live, how
             payment works, and what happens once you’re up and running. If yours
-            isn’t here, just ask.
+            isn’t here, ask.
           </p>
           <p className="mt-6">
             <Link

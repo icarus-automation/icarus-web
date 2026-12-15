@@ -42,13 +42,13 @@ export function Process() {
                 How it works
               </p>
               <h2 className="mt-4 font-display text-3xl leading-tight text-balance text-white sm:text-4xl md:text-[2.75rem]">
-                Four clear steps to a{" "}
+                Four steps to a{" "}
                 <span className="text-blueprint">system that works</span>
               </h2>
             </div>
 
             <p className="text-lg leading-relaxed text-pretty text-white/70 lg:border-l lg:border-white/10 lg:pl-10">
-              You’ll always know what happens next. We learn what’s slowing you
+              You know what happens next. We learn what’s slowing you
               down, build around how your team works, get it running, and stay
               with you after launch.
             </p>

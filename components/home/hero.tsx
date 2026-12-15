@@ -47,9 +47,9 @@ export function Hero() {
                   work into. The turn is that ours does the work. Two lines, so
                   the band still closes above the fold. */}
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-ink-mid">
-                Most systems just move your work onto a screen.{" "}
+                Most systems move your work onto a screen.{" "}
                 <span className="text-ink">Ours do the work</span>, at a price a
-                Philippine business can actually pay.
+                Philippine business can pay.
               </p>
             </Reveal>
             <Reveal delay={0.24}>
@@ -66,13 +66,13 @@ export function Hero() {
                   See what&apos;s already running
                 </Button>
               </div>
-              {/* Both clauses are facts published elsewhere (PRODUCT.md: every
-                  demo ends with a clear quote and no obligation). It sits under
+              {/* Both clauses are facts: every
+                  demo ends with a clear quote and no obligation. It sits under
                   the button, not above it: this is not a reason to want the
                   thing, it is the removal of the reason to hesitate, and that is
                   only read at the moment of clicking. */}
               <p className="mt-4 text-sm text-ink-mid">
-                Free consultation. You leave with a clear quote and no obligation.
+                You leave with a clear quote and no obligation.
               </p>
             </Reveal>
           </div>

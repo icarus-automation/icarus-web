@@ -7,12 +7,12 @@ import { pageOpenGraph } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Success Stories",
   description:
-    "Automation, custom system, and IoT implementations we've delivered for Philippine businesses. We're documenting the first stories now.",
+    "What we have built for Philippine businesses. We are writing the first stories now.",
   alternates: { canonical: "/success-stories" },
   openGraph: pageOpenGraph({
-    title: "Businesses already in flight",
+    title: "What we built with clients",
     description:
-      "We're documenting what our clients built with us. The first stories land here soon.",
+      "We are writing these up now. The first stories will be here soon.",
     url: "/success-stories",
   }),
 };
@@ -25,8 +25,8 @@ export default function SuccessStoriesPage() {
       />
       <ComingSoon
         eyebrow="Success stories"
-        title="Stories of businesses in flight"
-        subtitle="We're documenting our clients' successful implementations. The first stories land here soon."
+        title="What we built with clients"
+        subtitle="We are writing these up now. The first stories will be here soon."
       />
     </>
   );

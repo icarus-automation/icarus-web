@@ -364,4 +364,4 @@ neither is a graphic:
 
 2. **Unit counts for those three clients.** "Richmond Square · 84 units" under each
    logo turns a decorative strip into evidence. Only if you actually know the
-   numbers — `PRODUCT.md` forbids inventing them, and I will not guess.
+   numbers. Inventing them is out, and I will not guess.

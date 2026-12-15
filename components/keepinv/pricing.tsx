@@ -62,7 +62,7 @@ const packages = [
     price: "₱4,499",
     period: "one-time",
     description:
-      "Everything you need to start ringing up sales, hardware included.",
+      "The license and the counter hardware, installed and ready to ring up sales.",
     features: [
       "Keep Inv software license",
       "Thermal receipt printer",

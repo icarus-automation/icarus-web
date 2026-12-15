@@ -96,8 +96,8 @@ ask a reader to discount what they are looking at.
 **"In development" must not appear anywhere a visitor can read it** — not in a
 badge, a metadata description, an OG `sub`, or body copy. That was swept out on
 2026-08-24 and should stay out. Two things it is not permission for: claiming
-availability, pricing, uptime or customers Leaseting does not have (see
-PRODUCT.md), and shipping an unbuilt feature unmarked. Where an unreleased
+availability, pricing, uptime or customers Leaseting does not have, and shipping
+an unbuilt feature unmarked. Where an unreleased
 capability genuinely earns a mention, it carries a "Coming next" marker — the
 Kit ID-reading line is the only one, and the marker is what keeps it honest.
 

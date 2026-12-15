@@ -3,7 +3,7 @@ import { ogContentType, ogImageSize, renderOgCard } from "@/lib/og";
 
 // Static route, so Next renders this once at build time and serves a file.
 // Copy lives in content/og.ts; the layout lives in lib/og.tsx.
-export const alt = "Keep Inv: audit a warehouse in seconds. RFID inventory and POS from 1,499 pesos, paid once.";
+export const alt = "Keep Inv. Audit a warehouse in seconds. RFID inventory and POS from 1,499 pesos, paid once.";
 export const size = ogImageSize;
 export const contentType = ogContentType;
 

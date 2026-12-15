@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
  * reconstruction sitting above that line would make it false.
  *
  * **The speech bubble is a deliberate exception to a named anti-reference.**
- * DESIGN.md lists "chat-bubble chrome" under the trendy-AI aesthetic the system
+ * Chat-bubble chrome is one of the trendy-AI patterns the system
  * rejects. It is allowed here, once, because it is not chrome borrowed from a
  * chat product — it is the form Leaseting's own login screen uses to introduce
  * Kit, so someone who books a demo meets the same device twice. It keeps the

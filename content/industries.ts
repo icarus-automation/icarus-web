@@ -114,7 +114,7 @@ export type LiveIndustry = IndustryCommon & {
      * than in a band of its own: the three things that stop a property manager
      * booking are price shape, migration effort and how long it takes, and they
      * stop them at the moment they are deciding, not four screens earlier.
-     * Every line has to be a fact from PRODUCT.md, never a softener.
+     * Every line has to be a fact, never a softener.
      */
     cta: { title: string; subtitle: string; reassurance: readonly string[] };
   };
@@ -168,7 +168,7 @@ export const realEstate: LiveIndustry = {
     // sentence of elaboration is read by nobody who already agreed at the title.
     pains: {
       eyebrow: "Sound familiar?",
-      title: "Three things that eat",
+      title: "Three things that fill",
       accent: "the property week",
       items: [
         {
@@ -204,7 +204,7 @@ export const realEstate: LiveIndustry = {
       custom: {
         title: "Custom automation & integrations",
         description:
-          "Statements sent on schedule. Reminders that fire on their own. Your accounting records wired in, not retyped.",
+          "Statements sent on schedule. Reminders that go out on their own. Your accounting records connected, so nobody retypes them.",
         cta: "Tell us what you run",
       },
     },
@@ -230,7 +230,7 @@ export const realEstate: LiveIndustry = {
      * place it was supposed to be a reason to click.
      */
     intelligence: {
-      eyebrow: "From digital to intelligent enterprise systems",
+      eyebrow: "Kit acts on your records",
       title: "Ask who’s behind.",
       accent: "Get the notice back.",
       // Introduces Kit and nothing else. The eyebrow above it carries the
@@ -260,7 +260,7 @@ export const realEstate: LiveIndustry = {
         h: 834,
         alt: "A generated Notice of Unpaid Balance: letterhead, tenant, unit, due date and balance, a short request for payment, and a prepared-by and received-by signature block.",
         caption:
-          "Not a chat reply. A real notice, signature block and all, from one sentence.",
+          "A finished notice, with a signature block, from one sentence.",
       },
       cta: "See how Kit works",
     },
@@ -277,14 +277,14 @@ export const realEstate: LiveIndustry = {
       title: "Bring us one building",
       subtitle:
         "We’ll map its units, tenants, leases and collections while you watch. Free, no obligation.",
-      // Facts, each traceable: pricing shape is PRODUCT.md's "never priced by the
+      // Facts, each traceable: pricing shape is "never priced by the
       // head" and solutions.ts's "Quoted after the demo"; migration and training
       // are in the FAQ and in the delivery shape; "weeks" is the FAQ's own figure
       // for a custom system. Do not add a fourth that is merely encouraging.
       reassurance: [
         "Quoted after the demo, never per unit",
         "We migrate your records and train your staff",
-        "Live in weeks, not quarters",
+        "Live in a few weeks",
       ],
     },
   },

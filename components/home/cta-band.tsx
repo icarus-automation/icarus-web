@@ -16,8 +16,8 @@ import { Reveal } from "@/components/motion/reveal";
  * CTA reads as a disclaimer and costs more trust than it buys.
  */
 export function CtaBand({
-  title = "Ready to reach higher?",
-  subtitle = "Book a free demo and we'll show you exactly what we can automate, build, or connect for your business. No obligation.",
+  title = "What is slowing you down?",
+  subtitle = "Book a free demo and we'll show you what we can automate, build, or connect for your business. No obligation.",
   reassurance,
 }: {
   title?: string;

@@ -146,7 +146,7 @@ export const faqPageSchema = faqPage(faqs);
  * rather than publishing a guess.
  */
 const KEEPINV_DESCRIPTION =
-  "Keep Inv is a modern, user-friendly inventory management system with an integrated POS. RFID-powered auditing scans thousands of assets in seconds and instantly flags anything missing. Fast, efficient, and built to stop staff theft.";
+  "Keep Inv is an inventory system with a point of sale. RFID auditing scans thousands of assets in seconds and flags anything missing. Each movement is recorded, so missing stock and staff theft show up.";
 
 const keepinvOffers = [
   {
@@ -170,7 +170,7 @@ const keepinvOffers = [
   {
     name: "RFID Sweep",
     description:
-      "The Keep Inv software license, a handheld RFID reader, 1,000 RFID tags, and a thermal receipt printer, installed and configured. Audits a whole room in seconds. No label printer: the tags replace shelf labels.",
+      "The Keep Inv software license, a handheld RFID reader, 1,000 RFID tags, and a thermal receipt printer, installed and configured. Audits a whole room in seconds. No label printer. The tags replace shelf labels.",
     price: "34999",
   },
 ] as const;

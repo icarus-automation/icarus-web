@@ -7,7 +7,7 @@
 }
 
 @theme {
-  /* The Blueprint & Gilding palette — token names per DESIGN.md */
+  /* The Blueprint & Gilding palette */
   --color-blueprint: #009dff;
   --color-blueprint-deep: #0074c2;
   --color-blueprint-pressed: #00588f;
@@ -137,7 +137,7 @@ html {
   mask-size: 40px 10px;
 }
 
-/* Faint blueprint/gilt wash behind hero and featured bands (tint usage per DESIGN.md) */
+/* Faint blueprint/gilt wash behind hero and featured bands */
 .marble {
   background-image: radial-gradient(
       ellipse 80% 60% at 70% 10%,

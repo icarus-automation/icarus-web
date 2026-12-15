@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# verification runs: keep the skill, drop scratch and local proof
+.cursor/skills/verify-icarus/.run/
+.cursor/skills/verify-icarus/artifacts/

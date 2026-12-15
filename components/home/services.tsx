@@ -25,11 +25,11 @@ export function Services() {
         <SectionHeading
           title={
             <>
-              Three ways we help you{" "}
-              <span className="text-blueprint-deep">rise</span>
+              Three ways we take on{" "}
+              <span className="text-blueprint-deep">the work</span>
             </>
           }
-          subtitle="The repetitive work off your team, your scattered tools into one system, and the machines on your floor reporting for themselves."
+          subtitle="Repeat work comes off your team. Scattered tools go into one system. Machines on your floor send their own readings."
         />
         <Stagger as="ul" className="mt-12 grid gap-2 lg:grid-cols-3">
           {services.map((service) => {

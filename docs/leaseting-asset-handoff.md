@@ -128,7 +128,7 @@ gets undone.
 - **`screen-portfolio-report.png` is not rendered anywhere.** It still shows the old
   Lease Linq wordmark. It is kept in the repo in case that screen is ever retaken.
 - **The Kit speech bubble in the hero is a sanctioned exception** to the
-  "chat-bubble chrome" anti-reference in `DESIGN.md`. It mirrors Leaseting's own
+  chat-bubble chrome anti-reference. It mirrors Leaseting's own
   login screen. It does not license a second bubble anywhere.
 - **Kit has two expressions on purpose** — neutral in the hero (introduction),
   smiling in the ink band (argument). Not a mistake, do not unify them.
@@ -141,7 +141,7 @@ gets undone.
 
 ## 4. Rules that will bite you
 
-The full versions live in `CLAUDE.md`, `DESIGN.md` and `PRODUCT.md`. These are the
+The full versions live in `CLAUDE.md`. These are the
 ones most likely to be tripped by this specific work:
 
 - **Image quality.** App screenshots use `quality={90}`; Next re-encodes to WebP at
@@ -200,7 +200,5 @@ bugs. To test those, run without the emulation and drive real pointer events
 - The FAQ accordion has a hydration mismatch for users with reduced motion on
   (`components/faq/accordion.tsx`, motion's `AnimatePresence` renders `height:auto`
   server-side and `opacity` client-side).
-- `.impeccable/design.json` is older than `DESIGN.md`. Regenerating it with
-  `/impeccable document` was declined because the file had uncommitted edits.
 
-All three were raised and explicitly left alone. Do not "fix" them as drive-by work.
+Both were raised and explicitly left alone. Do not "fix" them as drive-by work.

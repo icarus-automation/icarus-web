@@ -37,27 +37,27 @@ const features = [
   },
   {
     icon: Monitor,
-    title: "Modern, friendly POS",
+    title: "Point of sale",
     description:
-      "A fast point-of-sale your staff learns in minutes, with thermal receipt printing built in.",
+      "Staff learn it in minutes. Thermal receipt printing is built in.",
   },
   {
     icon: Boxes,
-    title: "Full inventory tracking",
+    title: "Inventory tracking",
     description:
       "Know what you have, where it is, and what’s selling. Assets and stock in one place.",
   },
   {
     icon: Printer,
-    title: "Printer and scanner integrated",
+    title: "Printers and scanners",
     description:
-      "Label printers, receipt printers and barcode scanners work out of the box.",
+      "Label printers, receipt printers, and barcode scanners connect without a custom setup.",
   },
   {
     icon: ShieldCheck,
-    title: "Anti-theft by design",
+    title: "Missing stock shows up",
     description:
-      "Every movement is accounted for. Discrepancies surface the moment they appear.",
+      "Every movement is recorded, so missing stock and staff theft show up.",
   },
   {
     icon: Store,
@@ -72,8 +72,8 @@ export function KeepInvFeatures() {
     <section className="py-20 sm:py-28">
       <Container>
         <SectionHeading
-          title="Everything a growing store needs"
-          subtitle="All of it is in the software. No locked tier, nothing to upgrade to."
+          title="What the software includes"
+          subtitle="All of it is in every package. There is no locked tier."
         />
         <Stagger as="ul" className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (

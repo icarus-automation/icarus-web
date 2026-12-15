@@ -108,7 +108,7 @@ export function SolutionsIndex() {
                         4.42:1 on folio-raised and fails AA at this size. The
                         pressed tone clears it at 6.76:1. Do not "restore" it. */}
                     <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blueprint-pressed">
-                      Explore {solution.name}
+                      See {solution.name}
                       <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </span>
                   </div>

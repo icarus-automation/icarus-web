@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "Answers to what Philippine business owners ask us first: how soon it goes live, how payment works, what happens when you need changes, whether we supply the hardware, and what it takes on your side.",
   alternates: { canonical: "/faq" },
   openGraph: pageOpenGraph({
-    title: "Straight answers, no vague “soon”",
+    title: "Straight answers, no vague \"soon\"",
     description:
       "Timelines, payment terms, changes after launch, hardware, and what it takes on your side.",
     url: "/faq",

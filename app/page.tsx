@@ -11,7 +11,7 @@ import { pageOpenGraph } from "@/lib/seo";
 export const metadata: Metadata = {
   // Title falls through to the layout default — this page is the brand landing.
   description:
-    "We build n8n automations, custom web systems, IoT, and affordable POS & inventory software for Philippine businesses. Enterprise capability without the enterprise price. Book a free demo.",
+    "We build n8n automations, custom web systems, IoT, and affordable POS and inventory software for Philippine businesses. Book a free demo.",
   alternates: { canonical: "/" },
   openGraph: pageOpenGraph({
     // The link title Facebook prints in bold under the card. It is written to
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     // the card image already carries the logo.
     title: "Automation that works as hard as you do",
     description:
-      "And it never clocks out. Automation, custom systems and IoT for Philippine businesses: enterprise capability, without the enterprise price. Free demo, no obligation.",
+      "Automation, custom systems, and IoT for Philippine businesses. The system does the work, at a price a Philippine business can pay. Free demo, no obligation.",
     url: "/",
   }),
 };
