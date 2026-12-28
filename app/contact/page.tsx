@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Mail, Phone } from "lucide-react";
 import { FacebookIcon } from "@/components/icons/facebook";
 import { site } from "@/content/site";
+import { BookingCalendar } from "@/components/contact/booking-calendar";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
@@ -62,6 +63,7 @@ export default function ContactPage() {
         <SectionHeading
           title="Book your free demo"
           subtitle="Pick a time that works for you. 30 minutes, no obligation, Tagalog or English."
+          still
         />
       </Container>
 
@@ -109,31 +111,7 @@ export default function ContactPage() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.1}>
-            {/*
-             * The embed is a fixed 1200px tall and cannot be measured from here,
-             * so this wrapper is the thing that scrolls: it clips the iframe to a
-             * readable height and takes the scrollbar itself. `overflow-x-hidden`
-             * pins it to one axis, which is the difference between a calendar you
-             * scroll and a calendar you can knock sideways on a trackpad.
-             *
-             * `data-lenis-prevent` matters. Lenis drives the page's scroll and
-             * would otherwise swallow the wheel event over this box and carry on
-             * scrolling the page behind it; the attribute is how Lenis is told to
-             * leave a nested scroller alone.
-             */}
-            <div
-              data-lenis-prevent
-              className="h-[540px] overflow-x-hidden overflow-y-auto rounded-sm border border-ruling bg-white sm:h-[640px]"
-            >
-              <iframe
-                src={site.bookingUrl}
-                title="Book a free demo with Icarus.Automation"
-                className="block h-300 w-full"
-                loading="lazy"
-              />
-            </div>
-          </Reveal>
+          <BookingCalendar />
         </div>
       </Container>
     </section>

@@ -2,7 +2,9 @@ import { cn } from "@/lib/utils";
 
 /**
  * Radiating gold sun rays echoing the Icarus illustration.
- * Alternates long/dashed rays like the artwork. Purely decorative.
+ * Alternates long/dashed rays like the artwork. Purely decorative, and still
+ * unless the caller adds `animate-rays`. Only the home hero does: turning rays
+ * behind a call to action pull the eye off the button.
  */
 export function SunRays({
   className,
@@ -15,7 +17,7 @@ export function SunRays({
     <svg
       aria-hidden
       viewBox="0 0 400 400"
-      className={cn("animate-rays text-gilt", className)}
+      className={cn("text-gilt", className)}
       fill="none"
     >
       {Array.from({ length: rays }).map((_, i) => {

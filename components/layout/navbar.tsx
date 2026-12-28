@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { Dialog } from "@base-ui/react/dialog";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { nav, site } from "@/content/site";
 import { industries, isLive } from "@/content/industries";
@@ -28,7 +29,6 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const reduceMotion = useReducedMotion();
   const headerRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -96,21 +96,13 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  // Lock page scroll while the drawer is open; close it if the viewport grows to desktop
+  // The drawer is mobile only: close it if the viewport grows to desktop.
   useEffect(() => {
-    if (!open) return;
-    document.documentElement.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     const mq = window.matchMedia("(min-width: 1024px)");
     const onChange = (e: MediaQueryListEvent) => e.matches && setOpen(false);
-    window.addEventListener("keydown", onKey);
     mq.addEventListener("change", onChange);
-    return () => {
-      document.documentElement.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-      mq.removeEventListener("change", onChange);
-    };
-  }, [open]);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -218,145 +210,118 @@ export function Navbar() {
           </Button>
         </div>
 
-        <button
-          className="flex size-10 items-center justify-center rounded-sm text-ink lg:hidden"
-          onClick={() => setOpen(true)}
-          aria-expanded={open}
-          aria-label="Open menu"
-        >
-          <Menu className="size-5" />
-        </button>
+        <Dialog.Root open={open} onOpenChange={setOpen}>
+          <Dialog.Trigger
+            className="press flex size-10 items-center justify-center rounded-sm text-ink lg:hidden"
+            aria-label="Open menu"
+          >
+            <Menu className="size-5" />
+          </Dialog.Trigger>
+          {/* Right-side drawer. Base UI owns the focus trap, focus return,
+              Escape and scroll lock. Lenis scrolls the page from script and
+              ignores that lock, hence `data-lenis-prevent`.
+              z-scale: backdrop 70, panel 80. */}
+          <Dialog.Portal data-lenis-prevent>
+            <Dialog.Backdrop className="fixed inset-0 z-[70] bg-ink/50 transition-opacity duration-250 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
+            <Dialog.Viewport className="fixed inset-0 z-[80]">
+              <Dialog.Popup className="absolute inset-y-0 right-0 flex w-[82%] max-w-sm flex-col border-l border-ruling bg-folio transition-transform duration-400 ease-[cubic-bezier(0.21,0.47,0.32,0.98)] data-[ending-style]:translate-x-full data-[starting-style]:translate-x-full">
+                <div className="flex items-center justify-between border-b border-ruling px-6 py-4">
+                  <Dialog.Title className="text-xs font-semibold tracking-[0.25em] text-ink uppercase">
+                    Menu
+                  </Dialog.Title>
+                  <Dialog.Close
+                    aria-label="Close menu"
+                    className="flex size-9 items-center justify-center rounded-sm border border-ruling text-ink press hover:border-ink/40"
+                  >
+                    <X className="size-4" />
+                  </Dialog.Close>
+                </div>
+
+                <nav
+                  aria-label="Mobile"
+                  className="flex-1 overflow-y-auto px-6"
+                >
+                  {nav.map((item) => (
+                    <div key={item.href}>
+                      {item.menu ? (
+                        // A disclosure for a short list is theatre. The label
+                        // names the section and the rows under it are the
+                        // industries; past roughly six this wants the accordion.
+                        <>
+                          <p className="pt-5 pb-2 text-xs font-semibold tracking-[0.25em] text-ink-mid/60 uppercase">
+                            {item.label}
+                          </p>
+                          {industries.map((industry) =>
+                            isLive(industry) ? (
+                              <Link
+                                key={industry.slug}
+                                href={industry.href}
+                                onClick={() => setOpen(false)}
+                                className={drawerRow(industry.href)}
+                              >
+                                {industry.name}
+                              </Link>
+                            ) : (
+                              // No page to route to, so no link. Same row metrics
+                              // as its neighbours, dimmed, with the state marked
+                              // on the right where a chevron would sit.
+                              <p
+                                key={industry.slug}
+                                className="flex items-center gap-3 border-b border-ruling py-4 text-sm font-semibold tracking-[0.2em] text-ink-mid/45 uppercase"
+                              >
+                                {industry.name}
+                                <span className="ml-auto shrink-0 text-xs tracking-[0.2em] text-ink-mid/50">
+                                  Soon
+                                </span>
+                              </p>
+                            ),
+                          )}
+                        </>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          className={drawerRow(item.href)}
+                        >
+                          {item.label}
+                        </Link>
+                      )}
+                    </div>
+                  ))}
+                </nav>
+
+                <div className="border-t border-ruling p-6">
+                  <Button
+                    href={site.cta.href}
+                    className="w-full"
+                    onClick={() => setOpen(false)}
+                  >
+                    {site.cta.label}
+                  </Button>
+                </div>
+              </Dialog.Popup>
+            </Dialog.Viewport>
+          </Dialog.Portal>
+        </Dialog.Root>
       </Container>
 
       {/* Mega-menu. Inside the header, so it inherits z-50 rather than claiming
-          a new step on the stacking scale. Height animation carries its own
-          reduced-motion guard — the global duration floor doesn't cover layout. */}
+          a new step on the stacking scale. MotionConfig in the root provider
+          drops the height animation under reduced motion. */}
       <AnimatePresence initial={false}>
         {menuOpen && (
           <motion.div
             key="industries-panel"
             id="industries-panel"
             onMouseEnter={clearTimers}
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            animate={reduceMotion ? { opacity: 1 } : { opacity: 1, height: "auto" }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.28, ease: [0.21, 0.47, 0.32, 0.98] }}
             className="hidden overflow-hidden lg:block"
           >
             <IndustriesPanel onNavigate={() => setMenuOpen(false)} />
           </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Right-side drawer (mobile). z-scale: backdrop 70, panel 80. */}
-      <AnimatePresence>
-        {open && (
-          <>
-            <motion.button
-              aria-label="Close menu"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              onClick={() => setOpen(false)}
-              className="fixed inset-0 z-[70] bg-ink/50 lg:hidden"
-            />
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label="Menu"
-              initial={reduceMotion ? { opacity: 0 } : { x: "100%" }}
-              animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
-              exit={reduceMotion ? { opacity: 0 } : { x: "100%" }}
-              transition={{ duration: 0.4, ease: [0.21, 0.47, 0.32, 0.98] }}
-              className="fixed inset-y-0 right-0 z-[80] flex w-[82%] max-w-sm flex-col border-l border-ruling bg-folio lg:hidden"
-            >
-              <div className="flex items-center justify-between border-b border-ruling px-6 py-4">
-                <p className="text-xs font-semibold tracking-[0.25em] text-ink uppercase">
-                  Menu
-                </p>
-                <button
-                  onClick={() => setOpen(false)}
-                  aria-label="Close menu"
-                  className="flex size-9 items-center justify-center rounded-sm border border-ruling text-ink transition-colors hover:border-ink/40"
-                >
-                  <X className="size-4" />
-                </button>
-              </div>
-
-              <nav
-                aria-label="Mobile"
-                className="flex-1 overflow-y-auto px-6"
-              >
-                {nav.map((item, i) => (
-                  <motion.div
-                    key={item.href}
-                    initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      delay: 0.15 + i * 0.05,
-                      duration: 0.35,
-                      ease: [0.21, 0.47, 0.32, 0.98],
-                    }}
-                  >
-                    {item.menu ? (
-                      // A disclosure for a short list is theatre. The label
-                      // names the section and the rows under it are the
-                      // industries; past roughly six this wants the accordion.
-                      <>
-                        <p className="pt-5 pb-2 text-xs font-semibold tracking-[0.25em] text-ink-mid/60 uppercase">
-                          {item.label}
-                        </p>
-                        {industries.map((industry) =>
-                          isLive(industry) ? (
-                            <Link
-                              key={industry.slug}
-                              href={industry.href}
-                              onClick={() => setOpen(false)}
-                              className={drawerRow(industry.href)}
-                            >
-                              {industry.name}
-                            </Link>
-                          ) : (
-                            // No page to route to, so no link. Same row metrics
-                            // as its neighbours, dimmed, with the state marked
-                            // on the right where a chevron would sit.
-                            <p
-                              key={industry.slug}
-                              className="flex items-center gap-3 border-b border-ruling py-4 text-sm font-semibold tracking-[0.2em] text-ink-mid/45 uppercase"
-                            >
-                              {industry.name}
-                              <span className="ml-auto shrink-0 text-xs tracking-[0.2em] text-ink-mid/50">
-                                Soon
-                              </span>
-                            </p>
-                          ),
-                        )}
-                      </>
-                    ) : (
-                      <Link
-                        href={item.href}
-                        onClick={() => setOpen(false)}
-                        className={drawerRow(item.href)}
-                      >
-                        {item.label}
-                      </Link>
-                    )}
-                  </motion.div>
-                ))}
-              </nav>
-
-              <div className="border-t border-ruling p-6">
-                <Button
-                  href={site.cta.href}
-                  className="w-full"
-                  onClick={() => setOpen(false)}
-                >
-                  {site.cta.label}
-                </Button>
-              </div>
-            </motion.div>
-          </>
         )}
       </AnimatePresence>
     </header>

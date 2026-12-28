@@ -7,6 +7,7 @@ export function SectionHeading({
   subtitle,
   align = "center",
   tone = "light",
+  still = false,
   className,
 }: {
   /** Optional small label. Use sparingly: at most one per few sections. */
@@ -16,11 +17,14 @@ export function SectionHeading({
   subtitle?: string;
   align?: "center" | "left";
   tone?: "light" | "dark";
+  /** Skip the entrance. Set it when this is the first thing on the page. */
+  still?: boolean;
   className?: string;
 }) {
   const dark = tone === "dark";
+  const Wrapper = still ? "div" : Reveal;
   return (
-    <Reveal
+    <Wrapper
       className={cn(
         "max-w-2xl",
         align === "center" ? "mx-auto text-center" : "text-left",
@@ -56,6 +60,6 @@ export function SectionHeading({
           {subtitle}
         </p>
       )}
-    </Reveal>
+    </Wrapper>
   );
 }

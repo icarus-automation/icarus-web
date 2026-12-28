@@ -3,13 +3,12 @@ import { ArrowUpRight } from "lucide-react";
 import { site } from "@/content/site";
 import { Container } from "@/components/ui/container";
 import { Laurel } from "@/components/greek/laurel";
-import { Reveal } from "@/components/motion/reveal";
 
 export function FaqHero() {
   return (
     <section className="marble pt-28 pb-14 text-center sm:pt-36 sm:pb-18">
       <Container>
-        <Reveal className="mx-auto max-w-2xl">
+        <div className="mx-auto max-w-2xl">
           <p className="flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.25em] text-gilt-deep uppercase">
             <Laurel className="h-8 w-5" />
             FAQ
@@ -32,7 +31,7 @@ export function FaqHero() {
               <ArrowUpRight className="size-4" />
             </Link>
           </p>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

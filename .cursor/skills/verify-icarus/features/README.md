@@ -15,7 +15,7 @@ This directory is the maintained source for verifying visitor-facing behavior of
 
 - Start every recipe from `/` on a healthy server unless its preconditions say otherwise.
 - Prefer the accessible name and the href from `browser_snapshot`. Snapshot again after every navigation or click before the next ref is used.
-- After a navigation, snapshot until the page heading is present. Reveal animation starts at opacity 0, and the accessibility tree drops those nodes until the fade finishes (about 0.7s) and until the block has entered the viewport. The accordion on `/faq` is outside that animation, so its buttons can appear before the h1.
+- After a navigation, snapshot until the page heading is present. The heading block at the top of a page is visible at once. Blocks below it start at opacity 0, and the accessibility tree drops those nodes until the block has entered the viewport and the fade finishes (about 0.7s).
 - Treat link text and headings in the feature files as literal.
 - Drive the browser only through `cursor-ide-browser`.
 - Lock the browser before interacting and unlock when the drive is finished.

@@ -2,31 +2,16 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { MotionConfig } from "motion/react";
 
 export function LenisProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (prefersReduced) return;
-
-    const lenis = new Lenis({
-      lerp: 0.12,
-      anchors: true,
-    });
-
-    let frame: number;
-    function raf(time: number) {
-      lenis.raf(time);
-      frame = requestAnimationFrame(raf);
-    }
-    frame = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      lenis.destroy();
-    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const lenis = new Lenis({ lerp: 0.12, anchors: true, autoRaf: true });
+    return () => lenis.destroy();
   }, []);
 
-  return <>{children}</>;
+  // CSS animations are covered in globals.css. Motion runs in script, so it needs
+  // this to drop slides and height changes for reduced-motion visitors.
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }

@@ -50,29 +50,27 @@ export function SolutionDetailHero({
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <Reveal>
-              {status && <Badge>{status}</Badge>}
-              <h1 className="mt-4 font-display text-4xl leading-[1.1] text-balance text-ink sm:text-5xl">
-                {name}
-              </h1>
-              <p className="mt-4 max-w-xl text-xl leading-snug text-blueprint-deep">
-                {oneLiner}
+            {status && <Badge>{status}</Badge>}
+            <h1 className="mt-4 font-display text-4xl leading-[1.1] text-balance text-ink sm:text-5xl">
+              {name}
+            </h1>
+            <p className="mt-4 max-w-xl text-xl leading-snug text-blueprint-deep">
+              {oneLiner}
+            </p>
+            {description && (
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-mid">
+                {description}
               </p>
-              {description && (
-                <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-mid">
-                  {description}
-                </p>
-              )}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Button href={site.cta.href} size="lg">
-                  {site.cta.label}
-                  <ArrowRight className="size-4" />
-                </Button>
-                <Button href={site.facebook} variant="ghost" size="lg">
-                  Message us on Facebook
-                </Button>
-              </div>
-            </Reveal>
+            )}
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Button href={site.cta.href} size="lg">
+                {site.cta.label}
+                <ArrowRight className="size-4" />
+              </Button>
+              <Button href={site.facebook} variant="ghost" size="lg">
+                Message us on Facebook
+              </Button>
+            </div>
           </div>
 
           <Reveal delay={0.15}>

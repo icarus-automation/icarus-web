@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { Container } from "@/components/ui/container";
-import { Reveal } from "@/components/motion/reveal";
 import { Laurel } from "@/components/greek/laurel";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbs } from "@/lib/schema";
@@ -46,7 +45,7 @@ export default function FacebookPostAutomationPrivacyPage() {
 
       <section className="marble pt-28 pb-14 text-center sm:pt-36 sm:pb-18">
         <Container>
-          <Reveal className="mx-auto max-w-2xl">
+          <div className="mx-auto max-w-2xl">
             <p className="flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.25em] text-gilt-deep uppercase">
               <Laurel className="h-8 w-5" />
               Legal
@@ -62,7 +61,7 @@ export default function FacebookPostAutomationPrivacyPage() {
             <p className="mt-6 text-xs font-semibold tracking-[0.2em] text-ink-mid uppercase">
               Effective date: {EFFECTIVE_DATE}
             </p>
-          </Reveal>
+          </div>
         </Container>
       </section>
 

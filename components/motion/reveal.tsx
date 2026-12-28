@@ -3,14 +3,29 @@
 import { motion, type Variants } from "motion/react";
 import { cn } from "@/lib/utils";
 
+const settle = { duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] } as const;
+
 const revealVariants: Variants = {
   hidden: { opacity: 0, y: 24 },
-  visible: (delay: number = 0) => ({
+  visible: (delay: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, delay, ease: [0.21, 0.47, 0.32, 0.98] },
+    transition: { ...settle, delay },
   }),
 };
+
+/** No `delay` here, not even 0. An item's own delay replaces the one its
+ *  Stagger hands it, and the whole group lands at once. */
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: settle },
+};
+
+/**
+ * Entrance for a block the reader scrolls to. Not for the top of a page: it is
+ * served at opacity 0 and stays invisible until the JavaScript arrives, which on
+ * a slow phone held the headline back by more than three seconds.
+ */
 
 export function Reveal({
   children,
@@ -57,7 +72,7 @@ export function Stagger({
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ staggerChildren: 0.1, delayChildren: delay }}
+      transition={{ staggerChildren: 0.06, delayChildren: delay }}
     >
       {children}
     </Tag>
@@ -75,7 +90,7 @@ export function StaggerItem({
 }) {
   const Tag = motion[as];
   return (
-    <Tag className={cn(className)} variants={revealVariants}>
+    <Tag className={cn(className)} variants={itemVariants}>
       {children}
     </Tag>
   );

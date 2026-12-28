@@ -26,55 +26,47 @@ export function Hero() {
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <Reveal>
-              <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-gilt-deep uppercase">
-                <Laurel className="h-8 w-5" />
-                Automation · Custom Systems · IoT
-                <Laurel className="h-8 w-5" flip />
-              </p>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <h1 className="mt-5 font-display text-4xl leading-[1.08] text-balance text-ink sm:text-5xl md:text-6xl">
-                Automation that works{" "}
-                <span className="text-blueprint-deep">as hard as you do.</span>
-              </h1>
-            </Reveal>
-            <Reveal delay={0.16}>
-              {/* The owner's "from digital to intelligent system", written as
-                  something a reader feels rather than a category they decode.
-                  Going digital is what every other shop sells and what most of
-                  this market has already bought once: a screen to type the same
-                  work into. The turn is that ours does the work. Two lines, so
-                  the band still closes above the fold. */}
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-ink-mid">
-                Most systems move your work onto a screen.{" "}
-                <span className="text-ink">Ours do the work</span>, at a price a
-                Philippine business can pay.
-              </p>
-            </Reveal>
-            <Reveal delay={0.24}>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Button href={site.cta.href} size="lg">
-                  {site.cta.label}
-                  <ArrowRight className="size-4" />
-                </Button>
-                {/* Points at the hub, not at one product. "Explore Keep Inv"
-                    named a brand a first-time visitor has no reason to know.
-                    The label is the /solutions h1, so the second path promises
-                    proof and then delivers it. */}
-                <Button href="/solutions" variant="secondary" size="lg">
-                  See what&apos;s already running
-                </Button>
-              </div>
-              {/* Both clauses are facts: every
-                  demo ends with a clear quote and no obligation. It sits under
-                  the button, not above it: this is not a reason to want the
-                  thing, it is the removal of the reason to hesitate, and that is
-                  only read at the moment of clicking. */}
-              <p className="mt-4 text-sm text-ink-mid">
-                You leave with a clear quote and no obligation.
-              </p>
-            </Reveal>
+            <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-gilt-deep uppercase">
+              <Laurel className="h-8 w-5" />
+              Automation · Custom Systems · IoT
+              <Laurel className="h-8 w-5" flip />
+            </p>
+            <h1 className="mt-5 font-display text-4xl leading-[1.08] text-balance text-ink sm:text-5xl md:text-6xl">
+              Automation that works{" "}
+              <span className="text-blueprint-deep">as hard as you do.</span>
+            </h1>
+            {/* The owner's "from digital to intelligent system", written as
+                something a reader feels rather than a category they decode.
+                Going digital is what every other shop sells and what most of
+                this market has already bought once: a screen to type the same
+                work into. The turn is that ours does the work. Two lines, so
+                the band still closes above the fold. */}
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-ink-mid">
+              Most systems move your work onto a screen.{" "}
+              <span className="text-ink">Ours do the work</span>, at a price a
+              Philippine business can pay.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Button href={site.cta.href} size="lg">
+                {site.cta.label}
+                <ArrowRight className="size-4" />
+              </Button>
+              {/* Points at the hub, not at one product. "Explore Keep Inv"
+                  named a brand a first-time visitor has no reason to know.
+                  The label is the /solutions h1, so the second path promises
+                  proof and then delivers it. */}
+              <Button href="/solutions" variant="secondary" size="lg">
+                See what&apos;s already running
+              </Button>
+            </div>
+            {/* Both clauses are facts: every
+                demo ends with a clear quote and no obligation. It sits under
+                the button, not above it: this is not a reason to want the
+                thing, it is the removal of the reason to hesitate, and that is
+                only read at the moment of clicking. */}
+            <p className="mt-4 text-sm text-ink-mid">
+              You leave with a clear quote and no obligation.
+            </p>
           </div>
 
           <Reveal
@@ -89,7 +81,7 @@ export function Hero() {
                 aria-hidden
                 className="absolute top-[50%] left-[47%] size-[55%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gilt/15 blur-3xl"
               />
-              <SunRays className="absolute top-[50%] left-[47%] size-[115%] -translate-x-1/2 -translate-y-1/2" />
+              <SunRays className="animate-rays absolute top-[50%] left-[47%] size-[115%] -translate-x-1/2 -translate-y-1/2" />
               <Image
                 src="/assets/illustrations/hero-icarus-rising.png"
                 alt="Icarus illustration, winged figure rising toward the sun"

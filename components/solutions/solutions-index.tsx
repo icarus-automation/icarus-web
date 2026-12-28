@@ -26,22 +26,20 @@ export function SolutionsIndex() {
   return (
     <section className="marble pt-24 pb-12 sm:pt-28 sm:pb-16">
       <Container>
-        <Reveal>
-          {/* Left-aligned laurel pair, same treatment as /philosophy. This is
-              the page's one gilt element — nothing below it is gilt. */}
-          <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-gilt-deep uppercase">
-            <Laurel className="h-8 w-5" />
-            {solutionsHeader.kicker}
-            <Laurel className="h-8 w-5" flip />
-          </p>
-          <h1 className="mt-4 font-display text-4xl leading-[1.1] text-balance text-ink lg:text-5xl">
-            {solutionsHeader.title}{" "}
-            <span className="text-blueprint-deep">{solutionsHeader.accent}</span>
-          </h1>
-          <p className="mt-4 max-w-lg text-lg leading-relaxed text-pretty text-ink-mid">
-            {solutionsHeader.subtitle}
-          </p>
-        </Reveal>
+        {/* Left-aligned laurel pair, same treatment as /philosophy. This is
+            the page's one gilt element. Nothing below it is gilt. */}
+        <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-gilt-deep uppercase">
+          <Laurel className="h-8 w-5" />
+          {solutionsHeader.kicker}
+          <Laurel className="h-8 w-5" flip />
+        </p>
+        <h1 className="mt-4 font-display text-4xl leading-[1.1] text-balance text-ink lg:text-5xl">
+          {solutionsHeader.title}{" "}
+          <span className="text-blueprint-deep">{solutionsHeader.accent}</span>
+        </h1>
+        <p className="mt-4 max-w-lg text-lg leading-relaxed text-pretty text-ink-mid">
+          {solutionsHeader.subtitle}
+        </p>
 
         {/* Two per row, not three. The plates are a designed Canva layout with
             a framed mark and its own margins, so they need width to read; at

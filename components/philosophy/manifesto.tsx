@@ -50,7 +50,7 @@ export function Manifesto() {
       <Container>
         {/* Left-aligned statement heading in the site's SectionHeading
             typography; the reasoning and proof sit in the grid beneath. */}
-        <Reveal className="max-w-2xl">
+        <div className="max-w-2xl">
           <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-gilt-deep uppercase">
             <Laurel className="h-8 w-5" />
             {philosophy.kicker}
@@ -63,7 +63,7 @@ export function Manifesto() {
           <p className="mt-4 text-lg leading-relaxed text-pretty text-ink-mid">
             {philosophy.lead}
           </p>
-        </Reveal>
+        </div>
 
         {/* Reasoning on the left; the proof on the right, its top aligned to
             the first paragraph via items-start rather than centered. */}

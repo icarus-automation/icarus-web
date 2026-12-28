@@ -37,10 +37,9 @@ Preconditions:
 ## Gotchas
 
 - The first question starts open. A snapshot that shows it open only proves the initial state. Open a second question, and close the first, before calling the accordion verified.
-- Closing removes the answer from the tree. The region is not merely hidden. After a close, the answer text is absent.
+- Closing hides the answer from the accessibility snapshot, but the text stays in the HTML as `hidden="until-found"` so crawlers and find-in-page can reach it. Assert on the snapshot, not on the page source.
 - Several answers can stay open. Opening `How does payment work?` must not collapse `How soon can it go live?`.
 - The answer panel animates open. The snapshot that first shows `aria-expanded` true can arrive before the region and its answer text. Snapshot again until the region text is present. Do not wait a fixed time and assume it finished.
-- A snapshot taken in the first moment after navigation can omit the h1 and `Ask us anything`. Those sit in the entrance fade. Snapshot again until the h1 reads `The questions we hear most`.
 - `next dev` paints a small Next.js mark in the corner and may add an empty alert to the snapshot. Leave it. It is not part of the page.
 - Questions are buttons inside headings. Match the button name, not a nearby paragraph.
 - `Ask us anything` is a separate entry to `/contact`. Proving the accordion does not prove that link.

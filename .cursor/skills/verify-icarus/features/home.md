@@ -32,5 +32,4 @@ Preconditions:
 - `Book a Free Demo` is also in the bar named `Main` and in the closing band. The hero proof is the link grouped with `See what's already running`.
 - The header lockup and the footer lockup share the accessible name `Icarus.Automation, home`. The header one is the home entry from the top of the page.
 - Lenis smooth-scrolls the document. Scroll a heading into view by ref. A wheel gesture over the page is not a reliable way to reach the services.
-- The hero heading fades in. A snapshot in the first moment after load can omit the h1. Snapshot again until `Automation that works as hard as you do.` is present.
 - The services block is below the hero. A viewport screenshot of the hero does not prove the three titles.

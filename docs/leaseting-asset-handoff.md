@@ -197,8 +197,5 @@ bugs. To test those, run without the emulation and drive real pointer events
 ## 6. Known, pre-existing, deliberately untouched
 
 - `/solutions` logs an LCP hint for `thumbnails/leaseting.png`.
-- The FAQ accordion has a hydration mismatch for users with reduced motion on
-  (`components/faq/accordion.tsx`, motion's `AnimatePresence` renders `height:auto`
-  server-side and `opacity` client-side).
 
-Both were raised and explicitly left alone. Do not "fix" them as drive-by work.
+It was raised and explicitly left alone. Do not "fix" it as drive-by work.

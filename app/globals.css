@@ -21,11 +21,13 @@
   --color-folio-raised: #f1f3f6;
   --color-ruling: #e3e7ec;
 
+  /* Answers at once, then settles. For feedback on something just pressed. */
+  --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);
+
   /* Blueprint corner: 2px on every card, button, and container */
   --radius-sm: 2px;
 
   --animate-rays: rays-spin 90s linear infinite;
-  --animate-marquee: marquee 32s linear infinite;
 
   @keyframes rays-spin {
     from {
@@ -47,14 +49,16 @@
       transform: scaleX(1);
     }
   }
+}
 
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
+/* Press feedback for buttons. Replaces `transition-colors` on the element. */
+@utility press {
+  transition-property: color, background-color, border-color, scale;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-snap);
+
+  &:active {
+    scale: 0.97;
   }
 }
 

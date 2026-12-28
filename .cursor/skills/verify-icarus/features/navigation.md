@@ -43,6 +43,6 @@ Preconditions:
 - The header Industries control is a button. It has no href. The footer Industries control is a link to `/industries/real-estate`. The mobile drawer prints Industries as a label, and the rows under it are the destinations.
 - Hover opens the desktop panel after 120ms and closes it after 200ms. Click the Industries button, then snapshot. A hover that ends before the click closes the panel under you.
 - Escape closes the panel and returns focus to the Industries button. Escape also closes the mobile drawer.
-- Two controls are named `Close menu`: the dim backdrop and the X inside the dialog. Escape is the close path to assert. If you click instead, use the button inside the dialog named `Menu`.
+- One control is named `Close menu`: the X inside the dialog. The dim backdrop also closes the drawer but has no name. Escape is the close path to assert, and it returns focus to `Open menu`.
 - `Grocery Stores & Supermarkets` has no page. Finding no href there is the expected state.
 - The header lockup and the footer lockup share the name `Icarus.Automation, home`.

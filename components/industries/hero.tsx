@@ -4,7 +4,6 @@ import { industrySolution, type LiveIndustry } from "@/content/industries";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { Laurel } from "@/components/greek/laurel";
-import { Reveal } from "@/components/motion/reveal";
 
 /**
  * Industry page opener. Type-only, no illustration: the home hero already owns
@@ -17,7 +16,7 @@ export function IndustryHero({ page }: { page: LiveIndustry["page"] }) {
   return (
     <section className="marble pt-28 pb-16 sm:pt-32 sm:pb-20">
       <Container>
-        <Reveal className="max-w-2xl">
+        <div className="max-w-2xl">
           <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-gilt-deep uppercase">
             <Laurel className="h-8 w-5" />
             {page.kicker}
@@ -27,9 +26,9 @@ export function IndustryHero({ page }: { page: LiveIndustry["page"] }) {
             {page.title}{" "}
             <span className="text-blueprint-deep">{page.accent}</span>
           </h1>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.1} className="max-w-xl">
+        <div className="max-w-xl">
           <p className="mt-6 text-lg leading-relaxed text-pretty text-ink-mid">
             {page.subtitle}
           </p>
@@ -42,7 +41,7 @@ export function IndustryHero({ page }: { page: LiveIndustry["page"] }) {
               See {industrySolution.name}
             </Button>
           </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

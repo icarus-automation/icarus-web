@@ -11,11 +11,8 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
-/** Long enough to actually read the note under a screen before it moves. */
-const AUTOPLAY_MS = 7000;
-
 const control =
-  "flex size-9 items-center justify-center rounded-sm border border-ruling bg-white text-ink transition-colors hover:border-ink/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blueprint-deep";
+  "flex size-9 items-center justify-center rounded-sm border border-ruling bg-white text-ink press hover:border-ink/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blueprint-deep";
 
 /**
  * The screenshots, and the only band on this page that shows the product rather
@@ -41,10 +38,10 @@ const control =
  * and the pause state.
  *
  * `embla-carousel` (the vanilla core, already a dependency) drives it, so drag
- * and touch work without a React wrapper package. Autoplay is a plain interval
- * rather than the autoplay plugin: it has to answer to hover, focus, drag, tab
- * visibility, reduced motion and an explicit pause button, and threading all six
- * through a plugin is more code than the interval.
+ * and touch work without a React wrapper package. Autoplay is the underline's own
+ * CSS animation: when it finishes, the carousel advances. The autoplay plugin is
+ * not a substitute, because it restarts on every mouse leave and would override
+ * the pause button.
  */
 export function LeasetingShowcase() {
   const { heading, chapters } = leasetingShots;
@@ -57,8 +54,8 @@ export function LeasetingShowcase() {
   const [selected, setSelected] = useState(0);
   /** The pause button. Sticky: once a reader stops it, it stays stopped. */
   const [paused, setPaused] = useState(false);
-  /** Hover, focus, drag, hidden tab. Transient — it resumes on its own. */
-  const [held, setHeld] = useState(false);
+  /** Mid-drag. Hover and keyboard focus pause the bar in CSS instead. */
+  const [dragging, setDragging] = useState(false);
   const reduceMotion = useReducedMotion();
 
   // Only the current slide and its two neighbours mount an <Image>. Every box
@@ -89,31 +86,12 @@ export function LeasetingShowcase() {
     api.on("select", onSelect);
     api.on("reInit", onSelect);
     // A drag is an interaction; the timer must not fire out from under it.
-    api.on("pointerDown", () => setHeld(true));
-    api.on("pointerUp", () => setHeld(false));
+    api.on("pointerDown", () => setDragging(true));
+    api.on("pointerUp", () => setDragging(false));
     onSelect();
     setEmbla(api);
     return () => api.destroy();
   }, [count]);
-
-  // A hidden tab still runs intervals (throttled), which on return can flush a
-  // burst of queued advances and skip several slides at once.
-  useEffect(() => {
-    const onVisibility = () => setHeld(document.visibilityState === "hidden");
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => document.removeEventListener("visibilitychange", onVisibility);
-  }, []);
-
-  const running = Boolean(embla) && !paused && !held && !reduceMotion;
-
-  // `selected` in the deps is load-bearing: it restarts the countdown whenever
-  // the slide changes, so a manual jump gets a full interval rather than
-  // whatever was left of the previous one.
-  useEffect(() => {
-    if (!running || !embla) return;
-    const id = setInterval(() => embla.scrollNext(), AUTOPLAY_MS);
-    return () => clearInterval(id);
-  }, [running, embla, selected]);
 
   const scrollTo = useCallback(
     (i: number) => embla?.scrollTo(i),
@@ -170,10 +148,7 @@ export function LeasetingShowcase() {
             role="group"
             aria-roledescription="carousel"
             aria-label="Screens from the Leaseting build"
-            onMouseEnter={() => setHeld(true)}
-            onMouseLeave={() => setHeld(false)}
-            onFocusCapture={() => setHeld(true)}
-            onBlurCapture={() => setHeld(false)}
+            className="group/carousel"
           >
             {/* The rail. Each tab carries its own rule, and the spacing between
                 them is padding rather than a gap, so the rules meet and read as
@@ -225,8 +200,12 @@ export function LeasetingShowcase() {
                     <span
                       key={selected}
                       aria-hidden
-                      className="absolute inset-x-0 -bottom-px h-0.5 origin-left animate-[carousel-progress_7000ms_linear_forwards] bg-blueprint-deep"
-                      style={{ animationPlayState: running ? "running" : "paused" }}
+                      className={cn(
+                        "absolute inset-x-0 -bottom-px h-0.5 origin-left animate-[carousel-progress_7000ms_linear_forwards] bg-blueprint-deep group-has-[:focus-visible]/carousel:[animation-play-state:paused] motion-reduce:animate-none group-hover/carousel:[animation-play-state:paused]",
+                        (paused || dragging) && "[animation-play-state:paused]",
+                      )}
+                      // The bar is the timer, so the two cannot drift apart.
+                      onAnimationEnd={() => embla?.scrollNext()}
                     />
                   )}
                 </button>

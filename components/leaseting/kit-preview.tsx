@@ -1,4 +1,5 @@
 import { leasetingKitPreview as preview } from "@/content/leaseting";
+import { KitBubble, KitRow } from "@/components/leaseting/kit-entrance";
 import { KitIdle } from "@/components/leaseting/kit-idle";
 import { cn } from "@/lib/utils";
 
@@ -55,7 +56,9 @@ export function LeasetingKitPreview() {
           className="-mt-1 -mr-5 -ml-5 h-28 sm:-mr-7 sm:-ml-7 sm:h-40"
         />
 
-        <div className="relative min-w-0 rounded-sm border border-ruling bg-white px-4 py-3.5">
+        {/* The origin is the tail's centre at each size, so the bubble opens
+            from Kit rather than from its own middle. */}
+        <KitBubble className="relative min-w-0 origin-[0_22px] rounded-sm border border-ruling bg-white px-4 py-3.5 sm:origin-[0_30px]">
           {/* The tail: a square rotated 45°, bordered on the two edges that end
               up facing left, so it reads as a continuation of the bubble's own
               rule. It is a positioned child, so its white fill paints over the
@@ -76,7 +79,7 @@ export function LeasetingKitPreview() {
           <p className="mt-1.5 text-base leading-relaxed text-pretty text-ink-mid">
             {preview.line}
           </p>
-        </div>
+        </KitBubble>
       </div>
 
       <div className="flex items-center justify-between gap-4 px-6 pt-5 pb-1">
@@ -92,9 +95,10 @@ export function LeasetingKitPreview() {
       </div>
 
       <ul className="divide-y divide-ruling px-6 pb-2">
-        {preview.rows.map((row) => (
-          <li
+        {preview.rows.map((row, i) => (
+          <KitRow
             key={row.title}
+            index={i}
             // Stacked on a phone. Side by side, the state marker takes ~180px
             // of a 390px screen and breaks "Rent overdue · ₱8,500" across two
             // lines mid-figure. Below the row it costs one line and reads in
@@ -131,7 +135,7 @@ export function LeasetingKitPreview() {
               />
               {row.state}
             </span>
-          </li>
+          </KitRow>
         ))}
       </ul>
     </div>
