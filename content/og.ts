@@ -35,13 +35,12 @@ export const ogCards = {
     cta: "See our solutions",
   },
 
-  // Problem-led, matching how the hub card frames it in content/solutions.ts.
-  // No price in the sub: Leaseting is scoped per client and deliberately has no
-  // public pricing.
+  // The promo video's closing line, which is also the page's h1. No price in the
+  // sub: Leaseting has a one-time launch price, but the amount is not public.
   leaseting: {
-    kicker: "Leaseting · Real-Estate Operations",
-    lines: ["Property run on", { text: "spreadsheets?", accent: true }],
-    sub: "Units, tenants, leases and collections in one system. The month-end run in one pass, not a week.",
+    kicker: "Leaseting · Property Management",
+    lines: ["Know who's paid.", { text: "At a glance.", accent: true }],
+    sub: "Track units, GCash payments, and overdue rent for your Philippine rentals.",
   },
 
   keepinv: {
@@ -93,6 +92,5 @@ export const ogCards = {
     kicker: "Success stories",
     lines: ["What we built", { text: "with clients.", accent: true }],
     sub: "We are writing these up now. The first stories will be here soon.",
-    cta: "Book a Free Demo",
   },
 } as const satisfies Record<string, OgCard>;

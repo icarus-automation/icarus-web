@@ -7,6 +7,8 @@
 /* eslint-disable @next/next/no-img-element, jsx-a11y/alt-text */
 import { readFile } from "node:fs/promises";
 import { ImageResponse } from "next/og";
+import { messengerPath } from "@/components/icons/messenger";
+import { leasetingCta } from "@/content/leaseting";
 import { site } from "@/content/site";
 
 /**
@@ -139,7 +141,7 @@ export type OgCard = {
   lines: readonly OgLine[];
   /** One supporting sentence. Keep it under ~110 characters. */
   sub: string;
-  /** Button label. Defaults to the site-wide CTA. */
+  /** Button label. Leave it out for the default: Messenger, with its icon. */
   cta?: string;
 };
 
@@ -266,6 +268,8 @@ export async function renderOgCard({ kicker, lines, sub, cta }: OgCard) {
             <div
               style={{
                 display: "flex",
+                alignItems: "center",
+                gap: 10,
                 borderRadius: 2,
                 backgroundColor: BLUEPRINT,
                 padding: "15px 30px",
@@ -275,7 +279,12 @@ export async function renderOgCard({ kicker, lines, sub, cta }: OgCard) {
                 color: "#04101c",
               }}
             >
-              {cta ?? site.cta.label}
+              {!cta && (
+                <svg width={22} height={22} viewBox="0 0 24 24" fill="#04101c">
+                  <path d={messengerPath} />
+                </svg>
+              )}
+              {cta ?? leasetingCta.messenger}
             </div>
             <div
               style={{

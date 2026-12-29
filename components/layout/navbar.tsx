@@ -9,8 +9,10 @@ import { Dialog } from "@base-ui/react/dialog";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { nav, site } from "@/content/site";
 import { industries, isLive } from "@/content/industries";
+import { leaseting, leasetingCta, messengerHref } from "@/content/leaseting";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { MessengerIcon } from "@/components/icons/messenger";
 import { IndustriesPanel } from "@/components/layout/industries-panel";
 import { cn } from "@/lib/utils";
 
@@ -103,6 +105,10 @@ export function Navbar() {
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
+
+  // The Leaseting page sends visitors to Messenger, not to the calendar, so the
+  // navbar button does too.
+  const onLeaseting = pathname === `/solutions/${leaseting.slug}`;
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -204,10 +210,24 @@ export function Navbar() {
           )}
         </nav>
 
-        <div className="hidden lg:block">
-          <Button href={site.cta.href} size="sm" onMouseEnter={hoverClose}>
-            {site.cta.label}
-          </Button>
+        {/* On the Leaseting page the button is in the bar on a phone too. The page
+            is long, and in the drawer the button would be hidden. */}
+        <div className={cn("ml-auto lg:block lg:ml-0", onLeaseting ? "mr-2 lg:mr-0" : "hidden")}>
+          {onLeaseting ? (
+            <Button
+              href={messengerHref}
+              size="sm"
+              aria-label={leasetingCta.messenger}
+              onMouseEnter={hoverClose}
+            >
+              <MessengerIcon className="size-4" />
+              {leasetingCta.messengerShort}
+            </Button>
+          ) : (
+            <Button href={site.cta.href} size="sm" onMouseEnter={hoverClose}>
+              {site.cta.label}
+            </Button>
+          )}
         </div>
 
         <Dialog.Root open={open} onOpenChange={setOpen}>
@@ -292,11 +312,12 @@ export function Navbar() {
 
                 <div className="border-t border-ruling p-6">
                   <Button
-                    href={site.cta.href}
+                    href={onLeaseting ? messengerHref : site.cta.href}
                     className="w-full"
                     onClick={() => setOpen(false)}
                   >
-                    {site.cta.label}
+                    {onLeaseting && <MessengerIcon className="size-4" />}
+                    {onLeaseting ? leasetingCta.messenger : site.cta.label}
                   </Button>
                 </div>
               </Dialog.Popup>

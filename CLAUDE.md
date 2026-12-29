@@ -58,26 +58,62 @@ still a placeholder: leave it out of the `Offer` list entirely.
 
 ## App screenshots are sized by the box, not by the file
 
-`/solutions/leaseting` renders 1917px captures at 1x. In a full-container frame
+`/solutions/leaseting` renders 1920px captures at 1x. In a full-container frame
 (1088 CSS px) that is already an *upscale* on a retina display; in a half-width
 frame (~532px) it squeezes the app's 14px UI text down to about 4px. That was the
-whole of the page's "the mockups look pixelated" problem — not the captures.
+whole of the page's "the mockups look pixelated" problem, not the captures.
 
-So: **app screenshots run the full container width**, never two up. They also
-carry `quality={90}`, because Next re-encodes to WebP at 75 by default, which is
-tuned for photographs and smears 1px UI strokes. Any value used in a `quality`
-prop must be listed in `images.qualities` in `next.config.ts` or the build
-rejects it.
-
-Four of those stacked cost three screens of scroll, so `/solutions/leaseting`
-shows them **one at a time in a carousel** (`components/leaseting/showcase.tsx`) —
-full width kept, one screen spent. Do not "improve" it into the peeking-slides
-carousel it was modelled on: that reference used phone art, which can afford to
-give away 15% of its width, and a 16:9 capture cannot.
+So: **an app screenshot that has to be read runs the full container width**, never
+two up. The one exception is the Real Screens collage, described below. Every app
+screenshot also carries `quality={90}`, because Next re-encodes to WebP at 75 by
+default, which is tuned for photographs and smears 1px UI strokes. Any value used
+in a `quality` prop must be listed in `images.qualities` in `next.config.ts` or the
+build rejects it.
 
 The captures are 1x and therefore upscaled in that box on a retina display.
-Reviewed and accepted — do not file it as a bug. If a 2x recapture ever lands,
-drop it in at the same path and update `w`/`h` in `content/leaseting.ts`.
+Reviewed and accepted, so do not file it as a bug. If a 2x recapture ever lands,
+drop it in at the same path and update `SCREEN_W` and `SCREEN_H` in
+`content/leaseting.ts`.
+
+## The Real Screens collage on `/solutions/leaseting`
+
+`components/leaseting/screens.tsx`, with its copy in `leasetingScreens` in
+`content/leaseting.ts` and its captures in `public/assets/leaseting/`. It replaced
+the old full-width carousel (`showcase.tsx`, deleted). The owner asked for it this
+way, so do not turn it back into a carousel, tabs, or a stack of full-width captures.
+
+**What it does.** From 1024px the section pins. The floor plan starts alone, whole and
+inside the container. As the reader scrolls it shrinks a little, and seven other
+screens spread out from behind it, tilted and at different depths, then hold.
+
+- **It is the only section allowed past the page container.** The outer screens run off
+  the window and fade or blur at the edges on purpose. Do not pull them back in, and do
+  not copy the bleed to another section. The stage clips them, so the page itself must
+  never scroll sideways.
+- **The small screens are not a sizing mistake.** The floor plan is the one to read, and
+  it gets the full width first. The others are there to show range, so each has a short
+  label that says what it is.
+- **Parking is shown here on purpose**, as the overview and as the gate terminal. That
+  parking left the module grid and the pains list (see below) does not apply to this
+  section.
+- **The gate app is on a handheld terminal, not a phone**, and its label must say
+  parking. `parking-terminal-device.png` is a transparent cutout of the real device with
+  the app already on its screen, so it is shown as is, with no frame around it.
+  Residence Care is the tenant's own phone and gets the bezel in `phone.tsx`.
+- **The three lines are facts, not decoration.** Each runs from a room on the plan to
+  the screen for that same unit: 104 is top right, 105 is bottom left, and 107 is the
+  overdue room to the right of the stairs on the bottom row. The points in `leaders` are
+  measured on the captures, so a new capture means measuring them again.
+- **No buttons in it.** The Messenger and email pair is in the hero and the closing only.
+- **Below 1024px it is the heading, the note, and the floor plan, nothing else.** Nothing
+  pins, and the other screens, their labels, and the lines are hidden. The owner asked for
+  the swipe row to go, so do not bring it back.
+- **The finished layout is plain CSS, and scrolling only plays a transform that ends at
+  it.** That is how reduced motion gets the full spread with no pinning. Animate
+  transform, opacity, and filter only.
+
+`docs/leaseting-asset-handoff.md` predates this section. Where it describes a carousel,
+or says parking is off the page, this section wins.
 
 ## Pending work on the Leaseting pages
 
@@ -146,7 +182,7 @@ named for what it is:
 | Folder | Holds |
 |---|---|
 | `brand/` | **generated** — the navbar and footer lockups, see `npm run og` |
-| `illustrations/` | hero, the four `process-*` steps, the three `services-plate-*` slices, the classical busts used as review avatars |
+| `illustrations/` | hero, the three `services-plate-*` slices, the classical busts used as review avatars |
 | `products/` | product marks, plus `leaseting/` for its app screenshots and Kit art |
 | `thumbnails/` | the solution plates on `/solutions`, 1619×971 Canva exports shown whole — see the README in that folder before replacing one |
 | `og/`, `trusted-by/` | **generated** — never hand-edit, see `npm run og` / `npm run logos` |

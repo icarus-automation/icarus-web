@@ -15,7 +15,7 @@ export const site = {
     "Icarus.Automation builds n8n automations, custom web systems, IoT, and affordable POS and inventory software for Philippine businesses.",
   // The only literal. The footer, /contact and the Organization schema all read
   // this, and `lib/schema.ts` asserts it, so it has to stay visible on-page.
-  email: "operations@icarusautomation.tech",
+  email: "acegabriel0809@gmail.com",
   facebook: "https://www.facebook.com/profile.php?id=61582103931111",
   // E.164 for schema.org and tel: links; the spaced form is for display.
   phone: "+639917897907",
@@ -96,30 +96,10 @@ export const services = [
 ] as const;
 
 export const processSteps = [
-  {
-    title: "Understand",
-    headline: "Show us what’s slowing you down",
-    description:
-      "Start with a free, no-obligation demo. We look at the repetitive tasks and disconnected tools taking up your team’s time.",
-  },
-  {
-    title: "Build",
-    headline: "We build it around your business",
-    description:
-      "We design and build the automation, system, or device you need, with check-ins so you can review it before launch.",
-  },
-  {
-    title: "Launch",
-    headline: "We get it running with your team",
-    description:
-      "We set it up, connect your tools or hardware, move your data, and train your team so everyone knows how to use it.",
-  },
-  {
-    title: "Support",
-    headline: "We’re here after launch",
-    description:
-      "Need a fix, a change, or a new feature? We watch the system and improve it as your business grows.",
-  },
+  { phase: "Understand", title: "Show us the bottleneck", chip: "Free demo" },
+  { phase: "Build", title: "We build around you", chip: "You review it" },
+  { phase: "Launch", title: "Live with your team", chip: "Team trained" },
+  { phase: "Support", title: "We stay after launch", chip: "Always improving" },
 ] as const;
 
 // Logos are pre-normalized and this list is generated. Edit scripts/logos.json
@@ -188,7 +168,7 @@ export const philosophy = {
     {
       tone: "brand",
       label: "Priced by the work",
-      note: "Scoped once, to what we build. It doesn't move when you hire.",
+      note: "Scoped once, to what we build. It doesn't move when you scale.",
     },
   ],
 } as const;

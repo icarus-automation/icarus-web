@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/home/hero";
 import { TrustedBy } from "@/components/home/trusted-by";
 import { Services } from "@/components/home/services";
+import { UselessBox } from "@/components/home/useless-box";
 import { Process } from "@/components/home/process";
-import { KeepInvTeaser } from "@/components/home/keepinv-teaser";
+import { FeaturedProduct } from "@/components/home/featured-product";
 import { Testimonials } from "@/components/home/testimonials";
 import { CtaBand } from "@/components/home/cta-band";
 import { pageOpenGraph } from "@/lib/seo";
@@ -30,8 +31,9 @@ export default function HomePage() {
       <Hero />
       <TrustedBy />
       <Services />
+      <UselessBox />
       <Process />
-      <KeepInvTeaser />
+      <FeaturedProduct />
       {/* Last band before the CTA: proof sits closest to the ask. Raised, so it
           alternates against the folio teaser above and the ink band below. */}
       <Testimonials />

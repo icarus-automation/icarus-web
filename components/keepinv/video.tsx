@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { YouTubeEmbed } from "@/components/ui/youtube-embed";
 import { Reveal } from "@/components/motion/reveal";
 
 /**
@@ -12,7 +13,7 @@ import { Reveal } from "@/components/motion/reveal";
  * exactly how this file spent its last revision.
  *
  * YouTube is scaffolding. When we host our own encode, this constant and the
- * iframe go, the section heading does not.
+ * embed go, the section heading does not.
  */
 const YOUTUBE_ID = "uLoLeYwUV-w";
 
@@ -25,16 +26,11 @@ export function KeepInvVideo() {
           subtitle="No sign-up, no sales call. Press play."
         />
         <Reveal delay={0.1}>
-          <div className="mt-10 overflow-hidden rounded-sm border border-ruling">
-            <iframe
-              className="aspect-video w-full"
-              src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}`}
-              title="Keep Inv product video"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              loading="lazy"
-            />
-          </div>
+          <YouTubeEmbed
+            id={YOUTUBE_ID}
+            title="Keep Inv product video"
+            className="mt-10"
+          />
         </Reveal>
       </Container>
     </section>

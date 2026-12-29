@@ -37,18 +37,6 @@
       transform: rotate(360deg);
     }
   }
-
-  /* The Leaseting carousel's autoplay countdown, drawn as the active tab's
-     underline. A CSS animation rather than a motion value because pausing it is
-     one property (`animation-play-state`) and restarting it is one `key`. */
-  @keyframes carousel-progress {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
 }
 
 /* Press feedback for buttons. Replaces `transition-colors` on the element. */
@@ -117,16 +105,35 @@ html {
   background: var(--color-ink-mid);
 }
 
-/* A horizontal rail that scrolls on narrow screens — the Leaseting carousel's
-   tab strip. The page's own 8px scrollbar sitting under a row of four tabs is
-   worse than no affordance: the strip is one line by design, and what says
-   "there is more" is the active marker moving along it. */
-.rail {
-  scrollbar-width: none;
-}
+/* Behind the Leaseting floor plan as its screens spread out: a drafting grid that
+   fades from the middle, and the plan's three status colours. Vacant blue is on
+   the left, overdue red on the right, settled green under it. */
+.leaseting-wash {
+  background-image: radial-gradient(
+      ellipse 34% 46% at 24% 42%,
+      rgb(0 157 255 / 0.17),
+      transparent
+    ),
+    radial-gradient(ellipse 32% 44% at 78% 56%, rgb(211 48 74 / 0.12), transparent),
+    radial-gradient(ellipse 36% 34% at 46% 88%, rgb(23 128 90 / 0.15), transparent);
 
-.rail::-webkit-scrollbar {
-  display: none;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--color-blueprint-pressed) 8%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--color-blueprint-pressed) 8%, transparent) 1px,
+        transparent 1px
+      );
+    background-position: center;
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 52% 56% at center, #000 45%, transparent);
+  }
 }
 
 /* Greek key (meander) band — used as section/footer accent border */
@@ -153,23 +160,6 @@ html {
       rgba(201, 162, 39, 0.06),
       transparent 60%
     );
-}
-
-/* Home hero figure, desktop only.
-
-   The hero band and the client logo strip under it have to close inside one
-   screen. Everything else in the band is type, and type that shrinks to fit a
-   window is type nobody sized, so the illustration is the element that yields.
-
-   Height budget: 15rem for the logo strip, 9rem for the hero's own padding, and
-   the rest is the figure. It is width-capped rather than height-capped because
-   the box is width-driven (aspect-4/5 derives the height), so the cap is the
-   budgeted height times 4/5. 24rem is where it stops growing on a tall monitor,
-   which is the width the column gave it before any of this. */
-@media (min-width: 1024px) {
-  .hero-figure {
-    max-width: min(24rem, calc((100svh - 25rem) * 0.8));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
